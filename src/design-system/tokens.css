@@ -1,0 +1,42 @@
+/* Desktop - 9 · 1070:230 */
+:root {
+  --color-blue: #0934ab;
+  --color-periwinkle: #789af7;
+  --color-cream: #fdfdde;
+  --color-blush: #fff2f2;
+  --color-canvas: #06080f;
+  --color-text: #b1bee1;
+  --color-accent: #e2e8f8;
+  --color-card-border: rgb(255 242 242 / 45%);
+
+  --font-interface: "Suisse Int'l", "Suisse Intl", "Helvetica Neue", Arial, sans-serif;
+  --weight-regular: 300;
+  --text-body: 17px;
+  --line-body: 20px;
+  --text-label: 13px;
+  --line-label: 16px;
+  --text-label-colon: 14px;
+  --tracking-text: -0.03em;
+  --tracking-colon: -0.08em;
+
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-20: 20px;
+  --radius-card: 4px;
+  --radius-canvas: 6px;
+  --radius-badge: 9px;
+  --card-border: 1px;
+  --card-width: 583px;
+  --card-aspect: 1512 / 945;
+  --card-front-angle: 4.74deg;
+  --card-back-angle: -2.49deg;
+  --column-width: 264px;
+  --brand-size: 48px;
+}
+
+/* Desktop - 7 и Desktop - 8 · 1069:107, 1070:14 */
+[data-theme="citron"] {
+  --color-canvas: #ecfa84;
+  --color-text: #6c7053;
+}

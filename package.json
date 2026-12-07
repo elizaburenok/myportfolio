@@ -1,0 +1,31 @@
+{
+  "name": "eliza-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "prepare:images": "node scripts/prepare-covers.mjs && node scripts/prepare-textures.mjs",
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.5",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "sharp": "^0.35.5",
+    "typescript": "5.9.3",
+    "vite": "7.3.6"
+  }
+}
