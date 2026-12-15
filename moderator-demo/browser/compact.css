@@ -1,0 +1,29 @@
+/* Public moderator demo density. Keep the browser's base text size accessible. */
+:root .research-layout {
+  --research-sidebar-width: 72px;
+}
+.research-layout .research-sidebar { padding: 1.25rem 18px; }
+.research-layout :is(.research-sidebar-logo, .research-sidebar-icon) { width: 36px; height: 36px; flex-basis: 36px; }
+.research-layout :is(.research-home-trigger, .research-settings-trigger) { width: 36px; height: 36px; }
+.research-layout .research-sidebar-icon svg { width: 22px; height: 22px; }
+.research-layout .research { border-radius: 24px; }
+.research-layout .research:not(.research--focused) { padding-top: 2rem; }
+.research-layout :is(.research-home--index .research-home-title h1, .research-home--folder .research-home-title h1, .research-session-toolbar h1) { font-size: 1.75rem; }
+.research-layout .research-index-layout { row-gap: 1rem; }
+.research-layout .research-home--index .research-folder-grid--visual { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 240px)); gap: 20px; }
+.research-layout .research-folder-card--visual { border-radius: 18px; }
+.research-layout .research-folder-grid--visual .research-folder-card-preview { height: 132px; }
+.research-layout .research-folder-grid--visual .research-folder-card-content { padding: 16px; }
+.research-layout .research-folder-card-content h2 { font-size: 1rem; }
+.research-layout .research-folder-card-meta { font-size: .8125rem; }
+.research-layout .research-folder-launch-primary { min-height: 44px; height: 44px; font-size: .9375rem; }
+.research-layout .research-views-heading { min-height: 36px; }
+.research-layout .research-index-filter-view { min-height: 36px; padding-block: .5rem; font-size: .875rem; }
+@media (min-width: 901px) {
+  .research-layout .research-sidebar { height: calc(100dvh - 40px); }
+}
+@media (max-width: 700px) {
+  .research-layout :is(.research-home--index .research-home-title h1, .research-home--folder .research-home-title h1, .research-session-toolbar h1) { font-size: 1.5rem; }
+  .research-layout .research-home--index .research-folder-grid--visual { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
+  .research-layout .research-folder-launch-preview { bottom: calc(3.75rem + env(safe-area-inset-bottom)); }
+}

@@ -1,0 +1,31 @@
+.hist {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8x);
+}
+
+/* ---------- Фильтры ---------- */
+.hist__filters {
+  display: flex;
+  gap: var(--space-2x);
+  align-items: center;
+}
+
+/* ---------- Группа месяца ---------- */
+.hist__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6x);
+  width: 100%;
+}
+
+.hist__month {
+  display: flex;
+  align-items: baseline;
+}
+
+/* Подзаголовок месяца — та же типографика, что у заголовка строки (Cell textScale="M"),
+   просто приглушённого (secondary) цвета — так задано в Figma (287:49505). */
+.hist__month-label {
+  color: var(--color-primitive-secondary);
+}

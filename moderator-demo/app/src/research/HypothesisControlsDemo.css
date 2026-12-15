@@ -1,0 +1,36 @@
+.hypothesis-controls-demo-content { width: min(100%, 920px); margin-inline: auto; }
+.hypothesis-controls-demo-back { display: inline-flex; align-items: center; gap: .5rem; margin-bottom: 2rem; color: var(--foreground); font-size: .875rem; text-decoration: none; }
+.hypothesis-controls-demo-intro { margin-bottom: 2.5rem; }
+.hypothesis-controls-demo-intro > span { color: var(--muted-foreground); font-size: .7rem; font-weight: 700; letter-spacing: .12em; }
+.hypothesis-controls-demo-intro h1 { margin: .4rem 0 .65rem; font-family: 'Lastik Free', 'Inter Tight', sans-serif; font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 400; }
+.hypothesis-controls-demo-intro p { max-width: 38rem; margin: 0; color: var(--muted-foreground); font-size: .9rem; line-height: 1.5; }
+.hypothesis-minimal-list { display: flex; flex-direction: column; gap: 3rem; width: min(100%, 700px); }
+.hypothesis-minimal-option { position: relative; min-width: 0; }
+.hypothesis-minimal-heading { display: flex; align-items: flex-start; gap: .75rem; margin-bottom: 1rem; }
+.hypothesis-minimal-heading > span { padding-top: .15rem; color: var(--muted-foreground); font-size: .75rem; font-weight: 700; }
+.hypothesis-minimal-heading h2 { margin: 0 0 .25rem; font-size: 1rem; font-weight: 650; }
+.hypothesis-minimal-heading p { margin: 0; color: var(--muted-foreground); font-size: .8rem; line-height: 1.45; }
+.hypothesis-minimal-field { position: relative; min-width: 0; }
+.hypothesis-minimal-field .research-field { width: 100%; }
+.hypothesis-minimal-field .research-field--inset textarea { min-height: 9rem; padding-bottom: 3.4rem; font-size: 1rem; }
+.hypothesis-minimal-field .research-field--inset textarea:focus-visible { border-color: transparent; outline: 1px solid var(--ring); outline-offset: 0; box-shadow: none; }
+.hypothesis-minimal-actions { position: absolute; bottom: .7rem; left: .7rem; display: flex; align-items: center; gap: .4rem; }
+.hypothesis-minimal-icon { display: grid; flex: 0 0 2rem; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: transparent; color: var(--muted-foreground); box-shadow: none; cursor: pointer; }
+.hypothesis-minimal-icon:hover { background: transparent; color: var(--foreground); }
+.hypothesis-minimal-icon:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.hypothesis-minimal-delete { --button-pigment: #fde9e9; border: .25px solid rgb(255 255 255 / 76%); background: linear-gradient(180deg, color-mix(in srgb, var(--button-pigment) 46%, transparent), color-mix(in srgb, var(--button-pigment) 52%, transparent)); color: #c62828; box-shadow: inset 1px 0 1px rgb(255 255 255 / 82%), inset -1px 0 1px rgb(255 255 255 / 82%), inset 0 1px 1px rgb(255 255 255 / 72%), 0 4px 12px color-mix(in srgb, var(--button-pigment) 7%, transparent); -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%); }
+.hypothesis-minimal-delete:hover { background: linear-gradient(180deg, color-mix(in srgb, var(--button-pigment) 46%, transparent), color-mix(in srgb, var(--button-pigment) 52%, transparent)); color: #b91c1c; }
+.hypothesis-minimal-photo { animation: hypothesis-minimal-photo-enter .28s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes hypothesis-minimal-photo-enter { from { opacity: 0; transform: translateY(.45rem) scale(.88); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.hypothesis-minimal-menu-wrap { position: relative; }
+.hypothesis-minimal-menu { position: absolute; bottom: calc(100% + .5rem); left: 0; z-index: 4; width: max-content; padding: .25rem; border: 1px solid var(--border); border-radius: .75rem; background: #fff; box-shadow: 0 6px 22px rgb(0 0 0 / 12%); }
+.hypothesis-minimal-menu button { display: flex; align-items: center; gap: .4rem; width: 100%; padding: .55rem .65rem; border-radius: .5rem; color: var(--destructive); font-size: .8rem; cursor: pointer; }
+.hypothesis-minimal-menu button:hover { background: var(--secondary); }
+.hypothesis-minimal-delete-link { display: block; margin: .55rem 0 0 auto; padding: .2rem 0; color: var(--destructive); font-size: .75rem; cursor: pointer; }
+.hypothesis-minimal-delete-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+.hypothesis-minimal-file { margin: .65rem 0 0; color: var(--muted-foreground); font-size: .75rem; overflow-wrap: anywhere; }
+.hypothesis-minimal-file button { margin-left: .4rem; color: var(--destructive); text-decoration: underline; cursor: pointer; }
+.hypothesis-minimal-note { margin: .65rem 0 0; color: var(--muted-foreground); font-size: .75rem; }
+.hypothesis-minimal-removed { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; min-height: 9rem; padding: 1rem; border-radius: 1rem; background: var(--secondary); font-size: .875rem; }
+.hypothesis-minimal-removed button { padding: .4rem .65rem; border-radius: 999px; background: #fff; font-size: .75rem; font-weight: 600; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .hypothesis-minimal-photo { animation: none; } }

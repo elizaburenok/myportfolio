@@ -1,0 +1,55 @@
+.client-tasks__create { display:flex; }
+.client-tasks__entry { display:block; width:100%; padding:0; border:0; background:none; color:inherit; text-align:left; font:inherit; }
+.client-tasks__entry-card { display:flex; flex-direction:column; align-items:flex-start; gap:var(--space-3x); min-height:var(--space-18x); padding:var(--space-4x); cursor:pointer; }
+.client-tasks__entry-text { display:flex; flex-direction:column; gap:var(--space-0-5x); }
+.client-tasks__entry-text strong { font-size:var(--font-size-s); line-height:var(--line-height-s); font-weight:var(--font-weight-demi-bold); }
+.client-tasks__entry-text small { font-size:var(--font-size-xs); line-height:var(--line-height-xs); color:var(--color-primitive-secondary); }
+.client-tasks__entry:focus-visible { outline:2px solid var(--color-primitive-brand); outline-offset:3px; border-radius:var(--radius-4x); }
+
+.client-tasks-page { display:flex; flex-direction:column; gap:var(--space-8x); }
+.client-tasks-page__list { display:flex; flex-direction:column; gap:var(--space-6x); }
+.client-tasks-page__row { display:block; width:100%; padding:0; border:0; background:none; color:inherit; text-align:left; font:inherit; }
+.client-tasks-page__pin { color:var(--color-primitive-neutral-4); }
+.client-tasks-page__row:focus-visible { outline:2px solid var(--color-primitive-brand); outline-offset:3px; border-radius:var(--radius-2x); }
+.client-tasks-page__empty { padding:var(--space-8x) 0; color:var(--color-primitive-secondary); font-size:var(--font-size-s); }
+.client-tasks-page__tabs { width:100%; }
+.client-tasks-page__cell > div:first-child { padding-right:0; }
+.client-tasks__create-mobile-label { display:none; }
+.client-tasks-page__mobile-icon { display:none; }
+
+@media (max-width: 600px) {
+  .client-tasks__create-desktop-label { display:none; }
+  .client-tasks__create-mobile-label { display:inline; }
+  .client-tasks-page { gap:var(--space-8x); }
+  .client-tasks-page__list { gap:var(--space-6x); }
+  .client-tasks-page__mobile-icon {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:var(--space-10x);
+    height:var(--space-10x);
+    flex:none;
+    margin-right:var(--space-4x);
+    color:var(--color-primitive-primary);
+  }
+  .client-tasks-page__mobile-icon .pay-logo { width:var(--space-10x); height:var(--space-10x); }
+  .client-tasks-page__pin { display:none; }
+  .client-tasks-page__tabs [role='tab'] { font-size:var(--font-size-l); line-height:var(--line-height-l); }
+}
+
+.client-task-detail { display:flex; flex-direction:column; gap:var(--space-8x); }
+.client-task-detail__header { display:flex; flex-direction:column; gap:var(--space-2-5x); }
+.client-task-detail__header h2 { font-size:var(--font-size-4xl); line-height:var(--line-height-4xl); font-weight:var(--font-weight-demi-bold); }
+.client-task-detail__status { margin:0; color:var(--color-primitive-secondary); font-size:var(--font-size-s); line-height:var(--line-height-s); }
+.client-task-detail__section { display:flex; flex-direction:column; gap:var(--space-6x); }
+.client-task-detail__group-heading { margin-bottom:var(--space-2x); }
+.client-task-detail__field p:last-child { white-space:pre-wrap; overflow-wrap:anywhere; }
+.client-task-detail__field--empty p:last-child { color:var(--color-primitive-secondary); }
+.client-task-detail__documents { display:flex; flex-direction:column; gap:var(--space-5x); }
+.client-task-detail__documents-title { margin:0; font-size:var(--text-xl-size); line-height:var(--text-xl-line); font-weight:var(--text-xl-weight); }
+.client-task-detail__documents-list { display:flex; flex-direction:column; margin:0; padding:0; list-style:none; background:var(--color-container-transparent-1); border-radius:var(--radius-3x); overflow:hidden; }
+.client-task-detail__attachment { display:flex; align-items:center; gap:var(--space-4x); min-width:0; padding:var(--space-3x) var(--space-5x); }
+.client-task-detail__attachment + .client-task-detail__attachment { border-top:1px solid var(--color-border-default); }
+.client-task-detail__attachment-avatar { display:flex; flex:none; align-items:center; justify-content:center; width:var(--space-10x); height:var(--space-10x); border-radius:var(--radius-2-5x); background:var(--color-container-transparent-1); color:var(--color-primitive-brand); }
+.client-task-detail__attachment-avatar img { display:block; }
+.client-task-detail__attachment-name { min-width:0; overflow-wrap:anywhere; color:var(--color-primitive-primary); font-size:var(--font-size-m); line-height:var(--line-height-m); font-weight:var(--font-weight-medium); }

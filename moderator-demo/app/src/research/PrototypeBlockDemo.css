@@ -1,0 +1,23 @@
+.block-study { min-height: 100vh; padding: clamp(16px, 3vw, 48px); background: #f4f3f2; color: #141414; font-family: 'Inter Tight', sans-serif; }
+.block-study h1 { margin-bottom: 2rem; font-size: clamp(1.6rem, 3vw, 2.5rem); font-weight: 550; }
+.block-study-grid { display: grid; grid-template-columns: repeat(3, minmax(255px, 1fr)); gap: 1rem; overflow-x: auto; }
+.block-study-grid article { min-width: 0; }
+.block-study-grid h2 { margin: 0 0 .65rem .5rem; font-size: .9rem; font-weight: 600; }
+.block-study-page { padding: clamp(16px, 1.7vw, 30px); border-radius: 24px; background: white; }
+.block-study-page h3 { font-size: clamp(1.35rem, 2vw, 2rem); margin-bottom: 1.5rem; line-height: 1.12; }
+.block-study-link { margin-bottom: 1rem; overflow: hidden; border-radius: 16px; background: #f3f2f1; }
+.block-study-link.inline { background: transparent; border-radius: 0; border-bottom: 1px solid #e8e5e2; }
+.block-study-actions, .block-study-link form { padding: 1rem; }
+.inline .block-study-actions { padding: .5rem 0 1rem; }
+.block-study-actions { display: flex; gap: .5rem; justify-content: space-between; align-items: center; }
+.block-study-actions small { display: block; color: #666; font-weight: 600; }
+.block-study-actions a { overflow-wrap: anywhere; text-decoration: underline; }
+.block-study-actions a svg { display: inline; }
+.block-study-link button { display: inline-flex; gap: .35rem; align-items: center; border-radius: 20px; padding: .4rem .65rem; background: white; cursor: pointer; white-space: nowrap; }
+.block-study-link :is(a,button):hover { opacity: .5; }
+.block-study-preview, .block-study-preview img { display: block; width: 100%; }
+.block-study-preview img { aspect-ratio: 2.3; object-fit: cover; object-position: top; }
+.block-study-page h4 { margin: 1.4rem 0 .7rem; font-size: 1.15rem; }
+.block-study-result { overflow: hidden; border: 1px solid #eee9e1; border-radius: 16px; font-size: .85rem; }
+.block-study-result b, .block-study-result p { display: block; padding: .7rem .85rem; }
+.block-study-result p { background: #f8f6f2; }

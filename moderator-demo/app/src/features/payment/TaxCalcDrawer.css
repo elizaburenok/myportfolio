@@ -1,0 +1,395 @@
+.tcd__body {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3-5x);
+  padding: var(--space-3-5x) var(--space-5x) var(--space-7-5x);
+}
+
+/* Заголовок налога + инфо-иконка */
+.tcd__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3-5x);
+}
+
+.tcd__heading-title {
+  font-size: var(--font-size-title-l);
+  line-height: var(--line-height-title-l);
+  font-weight: var(--font-weight-demi-bold);
+  color: var(--color-primitive-primary);
+}
+
+.tcd__heading-info {
+  color: var(--color-primitive-neutral-4);
+  flex: none;
+}
+
+/* Разбор расчёта — карточка с обводкой */
+.tcd__summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3-5x);
+  padding: var(--space-4x) var(--space-5x) var(--space-5x);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-4-5x);
+}
+
+.tcd__hint {
+  font-size: var(--font-size-m);
+  line-height: var(--line-height-m);
+  color: var(--color-primitive-primary);
+}
+
+/* Context Summary из Figma: 20px внутри, 16px между ячейками, 6px внутри ячейки. */
+.tcd__summary--vat-design {
+  padding: var(--space-5x);
+  gap: var(--space-4x);
+}
+
+.tcd__summary--vat-design .tcd__line {
+  gap: var(--space-1-5x);
+}
+
+.tcd__summary--vat-design .tcd__line-value {
+  line-height: var(--line-height-title-xl);
+}
+
+.tcd__accent {
+  color: var(--color-primitive-brand);
+  font-weight: var(--font-weight-medium);
+}
+
+.tcd__line {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-25x);
+}
+
+.tcd__line-label {
+  font-size: var(--font-size-m);
+  line-height: var(--line-height-m);
+  color: var(--color-primitive-primary);
+}
+
+.tcd__line-value {
+  font-size: var(--font-size-title-l);
+  line-height: var(--line-height-title-l);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primitive-primary);
+}
+
+.tcd__divider {
+  height: 1px;
+  background: var(--color-border-default);
+}
+
+/* Доход по контрагентам */
+.tcd__income-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3x);
+  padding-top: var(--space-3-5x);
+}
+
+.tcd__income-title {
+  font-size: var(--font-size-title-l);
+  line-height: var(--line-height-title-xl);
+  font-weight: var(--font-weight-demi-bold);
+  color: var(--color-primitive-primary);
+}
+
+.tcd--vat .tcd__income-head {
+  align-items: center;
+  padding-top: 0;
+}
+
+.tcd--vat .tcd__summary + .tcd__income-head {
+  margin-top: var(--space-4x);
+}
+
+.tcd__income-desc {
+  margin: 0;
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-s);
+  color: var(--color-primitive-secondary);
+}
+
+.tcd__category-intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4x);
+}
+
+.tcd__category-total {
+  color: var(--color-primitive-primary);
+  font-size: var(--font-size-4xl);
+  line-height: var(--line-height-4xl);
+  font-weight: var(--font-weight-demi-bold);
+  white-space: nowrap;
+}
+
+.tcd__income-total {
+  font-size: var(--font-size-l);
+  line-height: var(--line-height-l);
+  font-weight: var(--font-weight-demi-bold);
+  color: var(--color-primitive-primary);
+  white-space: nowrap;
+}
+
+/* Сводка у заголовка «НДС с операций» в кейсе 5%: НДС + совокупный доход. */
+.tcd__head-totals {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-0-5x);
+  white-space: nowrap;
+}
+
+.tcd__head-total {
+  font-size: var(--font-size-m);
+  line-height: var(--line-height-m);
+  font-weight: var(--font-weight-demi-bold);
+  color: var(--color-primitive-primary);
+}
+
+.tcd__head-totals small {
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-s);
+  color: var(--color-primitive-secondary);
+}
+
+.tcd__list {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tcd__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3x);
+  padding: var(--space-2-5x) 0;
+}
+
+.tcd__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--space-8-5x);
+  height: var(--space-8-5x);
+  border-radius: 50%;
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primitive-default-fixed);
+}
+
+.tcd__row-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5x);
+  flex: 1;
+  min-width: 0;
+}
+
+.tcd--vat .tcd__avatar {
+  width: var(--space-10x);
+  height: var(--space-10x);
+  border-radius: 0;
+  /* Original 40×40 Figma export: alpha preserves its exact silhouette. */
+  mask: url('./assets/figma-avatar.svg') center / contain no-repeat;
+  mask-mode: alpha;
+}
+
+.tcd__row-name {
+  font-size: var(--font-size-m);
+  line-height: var(--line-height-m);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primitive-primary);
+}
+
+.tcd__row-ops {
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-s);
+  color: var(--color-primitive-secondary);
+}
+
+.tcd__row-amount {
+  font-size: var(--font-size-m);
+  line-height: var(--line-height-m);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primitive-primary);
+  white-space: nowrap;
+}
+
+.tcd--vat {
+  width: 629px;
+}
+
+.tcd--vat .tcd__body {
+  gap: var(--space-4x);
+  padding-top: var(--space-8x);
+}
+
+.tcd__contractor-amount {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-0-5x);
+  white-space: nowrap;
+  font-size: var(--font-size-m);
+  line-height: var(--line-height-m);
+}
+
+.tcd__contractor-amount > span {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.tcd__contractor-amount small {
+  display: block;
+  color: var(--color-primitive-secondary);
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-s);
+  font-weight: var(--font-weight-regular);
+}
+
+.tcd__document-amount {
+  font-weight: var(--font-weight-medium);
+}
+
+.tcd__vat-context {
+  color: var(--color-primitive-secondary);
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-s);
+}
+
+.tcd__income-overview {
+  font-size: var(--font-size-l);
+  line-height: var(--line-height-l);
+  color: var(--color-primitive-primary);
+}
+
+.tcd__contractor-button {
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: var(--radius-3x);
+}
+
+.tcd__category-list {
+  gap: var(--space-6x);
+}
+
+.tcd__accordion-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6x);
+}
+
+.tcd__category-list .tcd__contractor-amount {
+  font-weight: var(--font-weight-demi-bold);
+}
+
+.tcd__contractor-list {
+  gap: var(--space-6x);
+}
+
+.tcd--vat .tcd__contractor-list .tcd__avatar {
+  width: var(--space-8x);
+  height: var(--space-8x);
+}
+
+.tcd__contractor-button:hover {
+  opacity: 0.5;
+}
+
+.tcd__contractor-button:focus-visible {
+  outline: var(--space-0-5x) solid var(--color-primitive-brand);
+}
+
+.tcd--vat .tcd__body--details {
+  gap: var(--space-8x);
+}
+
+.tcd__filters {
+  display: flex;
+  gap: var(--space-2-5x);
+  flex-wrap: wrap;
+}
+
+.tcd__detail-summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3x);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-3x);
+  padding: var(--space-3x) var(--space-5x);
+}
+
+.tcd__detail-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4x);
+  font-size: var(--font-size-m);
+  line-height: var(--line-height-m);
+}
+
+.tcd__detail-summary-row strong {
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.tcd__detail-caption {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5x);
+}
+
+.tcd__timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8x);
+}
+
+.tcd__groups,
+.tcd__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5x);
+}
+
+.tcd__groups {
+  gap: var(--space-8x);
+}
+
+.tcd__group-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4x);
+}
+
+@media (max-width: 900px) {
+  .tcd--vat {
+    width: 100%;
+    max-width: 100vw;
+  }
+}

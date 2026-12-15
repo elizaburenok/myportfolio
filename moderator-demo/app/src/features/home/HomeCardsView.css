@@ -1,0 +1,10 @@
+/* Сетка доменных карточек — два столбца, как плитки разделов. Нет отдельной шапки с
+   суммой — статус виден по самим карточкам. */
+/* Специфичность выше, чем у `.av > [data-coach='pay']` (AugustView.css) — тот общий
+   для нескольких экранов и задаёт 16px, здесь нужно 32px. */
+.av > [data-coach='pay'].hc__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4x);
+  margin-bottom: var(--space-8x);
+}
