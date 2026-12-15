@@ -1,0 +1,108 @@
+import { useEffect, useState } from 'react'
+import type { Project } from '../content/showcase'
+import { useReducedMotion } from './useReducedMotion'
+
+export function ProjectPage({ project, cream }: { project: Project; cream: boolean }) {
+  const [imageIndex, setImageIndex] = useState(0)
+  const reduced = useReducedMotion()
+  const images = [{ image: project.image, alt: `${project.title} — project preview` }, ...(project.gallery ?? [])]
+  const overview = [
+    ['Project', project.overview?.feature ?? project.description],
+    ['Goal', project.overview?.goal],
+    ['Result', project.overview?.result],
+  ].filter(([, body]) => body)
+
+  useEffect(() => {
+    const previousTitle = document.title
+    document.title = `${project.title} — Eliza Burenok`
+    return () => { document.title = previousTitle }
+  }, [project.title])
+
+  useEffect(() => {
+    if (reduced) return
+    let frame = 0
+    let target = window.scrollY
+    let position = target
+    let previousTime = 0
+    const stop = () => {
+      cancelAnimationFrame(frame)
+      frame = 0
+      target = window.scrollY
+    }
+    const animate = (time: number) => {
+      const elapsed = Math.min(64, Math.max(0, time - previousTime))
+      previousTime = time
+      position += (target - position) * (1 - Math.exp(-elapsed / 90))
+      window.scrollTo({ top: position, behavior: 'instant' })
+      if (Math.abs(target - position) > 1) frame = requestAnimationFrame(animate)
+      else {
+        window.scrollTo({ top: target, behavior: 'instant' })
+        frame = 0
+      }
+    }
+    const onWheel = (event: WheelEvent) => {
+      if (event.defaultPrevented || event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return
+      // Let embedded scrollable controls handle their own wheel input.
+      let node = event.target instanceof Element ? event.target : null
+      while (node && node !== document.body) {
+        if (node.scrollHeight > node.clientHeight && /auto|scroll/.test(getComputedStyle(node).overflowY)) return
+        node = node.parentElement
+      }
+      event.preventDefault()
+      if (!frame) position = target = window.scrollY
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1
+      target = Math.max(0, Math.min(document.documentElement.scrollHeight - window.innerHeight, target + event.deltaY * unit))
+      if (!frame) {
+        previousTime = performance.now()
+        frame = requestAnimationFrame(animate)
+      }
+    }
+    window.addEventListener('wheel', onWheel, { passive: false })
+    window.addEventListener('touchstart', stop, { passive: true })
+    window.addEventListener('keydown', stop)
+    window.addEventListener('pointerdown', stop)
+    return () => {
+      stop()
+      window.removeEventListener('wheel', onWheel)
+      window.removeEventListener('touchstart', stop)
+      window.removeEventListener('keydown', stop)
+      window.removeEventListener('pointerdown', stop)
+    }
+  }, [reduced])
+
+  return <>
+    <main className="case-page">
+    <article>
+      <header className="case-page-header">
+        <div className="case-page-title-row">
+    <a className="case-back case-back-icon" href={cream ? '?style=cream' : './'} aria-label="Back to portfolio" title="Back to portfolio">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14" /></svg>
+    </a>
+          <h1>{project.title}</h1>
+        </div>
+      </header>
+      <section className="story-overview" aria-label="Project overview">
+        {overview.map(([title, body]) => <div className="story-overview-item" key={title}><h3>{title}</h3><p>{body}</p></div>)}
+      </section>
+      <figure className="case-page-image">
+        <picture>
+          {imageIndex === 0 && project.animatedPreview &&
+            <source media="(prefers-reduced-motion: no-preference)" srcSet={project.animatedPreview} />}
+          <img src={images[imageIndex].image} alt={images[imageIndex].alt} />
+        </picture>
+      </figure>
+      {images.length > 1 && <nav className="story-gallery-controls" aria-label="Project images">
+        {images.map((image, index) => <button key={image.alt} className={`story-gallery-page${index === imageIndex ? ' is-current' : ''}`}
+          aria-label={`Image ${index + 1} of ${images.length}`} aria-current={index === imageIndex ? 'page' : undefined}
+          onClick={() => setImageIndex(index)}>{index + 1}</button>)}
+      </nav>}
+      {project.Story && <project.Story />}
+      {project.sections?.map(section => <section className="story-section" key={section.title}>
+        <h2>{section.title}</h2><p>{section.body}</p>
+        {section.image && <figure className="story-section-image"><img src={section.image} alt={section.imageAlt ?? ''} loading="lazy" /></figure>}
+      </section>)}
+    </article>
+  </main>
+    {project.prototypeUrl && <a className="social-links story-prototype case-page-prototype" href={project.prototypeUrl} target="_blank" rel="noopener noreferrer">{project.prototypeLabel ?? 'View full prototype'}</a>}
+  </>
+}

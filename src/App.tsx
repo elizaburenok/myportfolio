@@ -1,5 +1,5 @@
 import type { CardFinish, EdgeGradient } from './design-system/WebGLCarousel'
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
 import { categories, carouselProjects, showcaseProjects, type Project } from './content/showcase'
 import { ProjectCarousel } from './design-system/ProjectCarousel'
 import { LegacyProjectCarousel } from './design-system/LegacyProjectCarousel'
@@ -42,16 +42,40 @@ const particleVariants: { key: ParticleVariant; name: string; description: strin
 ]
 
 const featuredProjects = [
-  { id: 'accounting', title: 'Online Accounting', summary: 'A shared workspace where business owners track payments and deadlines with their personal accountant.' },
-  { id: 'risks', title: 'Pulse — Accounting Risks', summary: 'A dashboard helping entrepreneurs spot accounting risks and keep track of upcoming payments.' },
-  { id: 'interface-1', title: 'Tax Savings', summary: 'Business owners can set money aside for taxes while reviewing upcoming tasks or finishing a payment.' },
-  { id: 'hypothesis-testing', title: 'Hypothesis Testing', summary: 'A workspace for researchers to run prototype sessions, capture observations, and compare findings.' },
-  { id: 'invite', title: 'Date Invite', summary: 'Save places you’d love to visit and send a few favourites to your date in a digital envelope.' },
+  { id: 'accounting', title: 'Personal online accounting', summary: 'A shared workspace where business owners track payments and deadlines with their personal accountant.' },
+  { id: 'risks', title: "Clients' risks", summary: 'A dashboard helping entrepreneurs spot accounting risks and keep track of upcoming payments.' },
+  { id: 'interface-1', title: 'Money savings', summary: 'Business owners can set money aside for taxes while reviewing upcoming tasks or finishing a payment.' },
+  { id: 'hypothesis-testing', title: 'Hypothesis Testing', summary: 'A workspace to define hypotheses, run moderated prototype sessions, and review findings with notes and screenshots.' },
 ].map(card => ({ ...card, project: showcaseProjects.find(project => project.id === card.id)! }))
 
-function ProjectGallery({ onOpen }: { onOpen: (project: Project) => void }) {
+function ProjectGallery() {
   const rowRef = useRef<HTMLDivElement>(null)
+  const openingAnimation = useRef<Animation | null>(null)
   const reduced = useReducedMotion()
+
+  useEffect(() => () => { openingAnimation.current?.cancel() }, [])
+
+  const openProject = async (event: MouseEvent<HTMLAnchorElement>) => {
+    if (reduced || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    const card = event.currentTarget.closest<HTMLElement>('.work-card')
+    if (!card) return
+    event.preventDefault()
+    if (openingAnimation.current) return
+    const destination = event.currentTarget.href
+    const animation = card.animate([
+      { scale: '1', offset: 0, easing: 'ease-in-out' },
+      { scale: '.994', offset: .45, easing: 'ease-in-out' },
+      { scale: '1.001', offset: .8, easing: 'ease-in-out' },
+      { scale: '1', offset: 1 },
+    ], { duration: 400, easing: 'linear' })
+    openingAnimation.current = animation
+    try {
+      await animation.finished
+    } catch {
+      return
+    }
+    window.location.assign(destination)
+  }
 
   useEffect(() => {
     const row = rowRef.current
@@ -91,20 +115,19 @@ function ProjectGallery({ onOpen }: { onOpen: (project: Project) => void }) {
   }, [reduced])
 
   return <section className="work-gallery" aria-label="Projects">
-    <div ref={rowRef} className="work-cards" data-layout="strip" data-description="below">
-      {featuredProjects.map(({ id, title, summary, project }) => <article key={id} className="work-card" data-project={id}>
-        <div className="work-copy">
-          <div className="work-card-heading">
+    <div ref={rowRef} className="work-cards" data-layout="strip">
+      {featuredProjects.map(({ id, title, summary, project }) => <article key={id} className="work-card" data-project={id} data-status={project.status}>
+        <div className="work-media">
+          <img className="work-image" src={project.cardImage ?? project.image} alt={project.overview?.feature} />
+          {project.status === 'in-progress' && <span className="work-status" id={`work-status-${id}`}>In progress</span>}
+          <div className="work-description">
             <h3>{title}</h3>
-            {(id === 'hypothesis-testing' || id === 'invite') && <span className="work-pet-note">Pet project</span>}
+            <p id={`work-summary-${id}`}>{summary}</p>
           </div>
         </div>
-        <div className="work-media">
-          <img className="work-image" src={project.image} alt={project.overview?.feature} />
-        </div>
-        <div className="work-copy work-caption"><p>{summary}</p></div>
-        <button className="work-card-open" type="button"
-          aria-label={`View ${title} project details`} onClick={() => onOpen(project)} />
+        <a className="work-card-open" href={`?case=${id}${document.documentElement.dataset.portfolioStyle === 'cream' ? '&style=cream' : ''}`}
+          onClick={openProject}
+          aria-label={`View ${title} project details`} aria-describedby={`work-summary-${id}${project.status === 'in-progress' ? ` work-status-${id}` : ''}`} />
       </article>)}
     </div>
   </section>
@@ -184,11 +207,11 @@ export function App({ cream = false }: { cream?: boolean }) {
       <header className="intro">
         <h1>Hi, I'm Eliza Burenok.</h1>
         <div className="intro-copy">
-          <p>I’m a senior product designer <span className="intro-company-phrase">at<CompanyLink category={categories[0]} /></span>, where I built an online accounting product.</p>
+          <p>I’m a senior product designer with six years of experience, and I lead an AI team in the design community. <span className="intro-company-phrase">At<CompanyLink category={categories[0]} /></span>, I built an online accounting product.</p>
           <p>Previously, I designed a product for launching promotions and curated collections <span className="intro-company-phrase">at<CompanyLink category={categories[2]} /></span> and the lab tests storefront <span className="intro-company-phrase">at<CompanyLink category={categories[1]} /></span>.</p>
         </div>
       </header>
-      <ProjectGallery onOpen={setSelected} />
+      <ProjectGallery />
       <footer className="social-footer">
       <nav className="social-links" aria-label="Social links">
         <span>CV</span>

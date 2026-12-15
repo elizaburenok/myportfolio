@@ -1,0 +1,119 @@
+/* Дровер группы налогов — оверлей/панель берём из DS `Drawer`, здесь только контент. */
+
+/* Ширина панели раздела — 480px (шире дефолтных 440px DS), max-width из DS сохраняется. */
+.drawer.gd__panel {
+  width: 480px;
+}
+
+.gd__body {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4x);
+  /* Список отделяют от общей суммы табы «К уплате / Выполнено» над ним. */
+  padding: 0 var(--space-5x) var(--space-6x);
+}
+
+/* Табы «К уплате / Выполнено» (DS Tabs Carousel) — закреплены под общей суммой,
+   вне скролла списка (макет 1112-12994). flex-shrink:0 — не схлопываются на длинном списке. */
+.gd__tabs {
+  flex-shrink: 0;
+  padding: var(--space-8x) var(--space-5x);
+}
+
+.gd__total {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5x);
+  padding: var(--space-4x) var(--space-5x) 0;
+}
+
+.gd__total-amount {
+  font-size: var(--font-size-3xl);
+  line-height: var(--line-height-3xl);
+  font-weight: var(--font-weight-demi-bold);
+  color: var(--color-primitive-primary);
+}
+
+.gd__total-label {
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-s);
+  color: var(--color-primitive-secondary);
+}
+
+.gd__list {
+  display: flex;
+  flex-direction: column;
+  /* Cell в списке — verticalSpacing="none" (без внешнего отступа), поэтому зазор между
+     строками задаёт сам список, а не паддинг ячейки. */
+  gap: var(--space-5x);
+}
+
+.gd__empty {
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-s);
+  color: var(--color-primitive-secondary);
+  margin: var(--space-2x) 0;
+}
+
+/* «Не входит в расчёты» — самостоятельная группа под списком к уплате.
+   Внутренний отступ 24px между подписью и строками (макет 949-17180). */
+.gd__upcoming {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6x);
+  margin-top: var(--space-2x);
+}
+
+.gd__upcoming-label {
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-s);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primitive-secondary);
+}
+
+.gd__row .pay-row-btn {
+  transition: opacity 0.12s ease;
+}
+
+.gd__row .pay-row-btn:hover {
+  opacity: 0.5;
+}
+
+.gd__tab-mobile { display: none; }
+.gd__mobile-copy { display: none; }
+
+@media (max-width: 600px) {
+  .drawer.gd__panel {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    box-shadow: none;
+  }
+
+  .gd__total {
+    padding: var(--space-8x) var(--space-5x) 0;
+    gap: var(--space-4x);
+  }
+
+  .gd__total-amount {
+    font-size: var(--font-size-4xl);
+    line-height: var(--line-height-4xl);
+  }
+
+  .gd__total-label {
+    font-size: var(--font-size-m);
+    line-height: var(--line-height-m);
+    color: var(--color-primitive-primary);
+  }
+
+  .gd__tabs { padding: var(--space-8x) var(--space-5x); }
+  .gd__body { padding: 0 var(--space-5x) var(--space-6x); }
+  .gd__list { gap: var(--space-6x); }
+  .gd__tab-desktop { display: none; }
+  .gd__tab-mobile { display: inline; }
+  .gd__desktop-copy { display: none; }
+  .gd__mobile-copy { display: inline; }
+}

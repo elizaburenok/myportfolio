@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="462" height="255" viewBox="0 0 462 255" fill="none">
+<g clip-path="url(#clip0_5416_30066)">
+<rect width="462" height="255" fill="#F0F0F0" />
+<g>
+<g>
+<path d="M285.296 271.445C271.139 240.343 254.267 208.736 235.208 178.391C160.913 60.0816 81.5439 5.84257 57.9365 57.2388C34.3292 108.635 75.4229 246.196 149.719 364.498C163.921 387.113 178.313 407.391 192.461 425.036" stroke-width="1.46632" stroke-linecap="round" stroke-linejoin="round" stroke="#7F42E1" />
+<path d="M29.1795 149.021C34.3021 200.721 51.8201 268.912 78.8154 337.685" stroke-width="1.46632" stroke-linecap="round" stroke-linejoin="round" stroke="#7F42E1" />
+<path d="M71.7637 237.668C87.1044 283.631 147.772 398.669 206.654 455.574" stroke-width="1.46632" stroke-linecap="round" stroke-linejoin="round" stroke="#7F42E1" />
+<path d="M323.159 417.425C297.135 308.754 171.252 83.5473 93.1934 67.8281" stroke-width="1.46632" stroke-linecap="round" stroke-linejoin="round" stroke="#7F42E1" />
+<path d="M164.566 109.375C154.272 96.5242 140.611 81.8227 126.594 73.0254" stroke-width="1.46632" stroke-linecap="round" stroke-linejoin="round" stroke="#7F42E1" />
+<path d="M58.2344 41.5282C54.0017 45.8596 47.5374 30.2835 38.8552 13C64.6986 71.8059 16.7747 52.0665 17.0006 42.1843C17.2265 32.302 56.4862 66.0699 35.4763 78.8622C42.4013 76.7176 46.363 77.5418 47.6413 81.7975" stroke-width="1.46632" stroke-linecap="round" stroke-linejoin="round" stroke="#7F42E1" />
+</g>
+</g>
+<g><svg width="317" height="308.018" viewBox="0 0 1271 1235" fill="none" x="72" y="49">
+<g>
+<g>
+<path d="M0 95.2532C0 50.3504 0 27.899 13.9495 13.9495C27.899 0 50.3504 0 95.2532 0H1174.79C1219.69 0 1242.14 0 1256.09 13.9495C1270.04 27.899 1270.04 50.3504 1270.04 95.2532V291.674H0V95.2532Z" fill="white" />
+<g>
+<g>
+<g>
+<path d="M1202.47 64.4814C1203.5 63.4484 1205.18 63.4482 1206.21 64.4814C1207.24 65.5147 1207.24 67.1904 1206.21 68.2236L1189.56 84.874L1206.21 101.524C1207.24 102.557 1207.24 104.232 1206.21 105.266C1205.18 106.299 1203.5 106.299 1202.47 105.266L1185.82 88.6152L1169.17 105.266C1168.14 106.299 1166.46 106.299 1165.43 105.266C1164.39 104.232 1164.39 102.558 1165.43 101.524L1182.08 84.874L1165.43 68.2236C1164.39 67.1904 1164.39 65.5147 1165.43 64.4814C1166.46 63.4484 1168.14 63.4482 1169.17 64.4814L1185.82 81.1328L1202.47 64.4814Z" fill="#191919" />
+</g>
+</g>
+</g>
+<g>
+<text fill="#191919" style="white-space: pre" xml:space="preserve" font-family="Arial, Helvetica, sans-serif" font-size="63.5021" font-weight="600" letter-spacing="0em"><tspan x="52.918" y="231.794">Choose an account</tspan></text>
+</g>
+</g>
+<g>
+<rect width="1270.04" height="704.644" transform="translate(0 291.674)" fill="white" />
+<g>
+<g>
+<path d="M52.918 397.51C52.918 367.575 52.918 352.607 62.2176 343.307C71.5173 334.008 86.4849 334.008 116.42 334.008H1153.62C1183.56 334.008 1198.52 334.008 1207.82 343.307C1217.12 352.607 1217.12 367.575 1217.12 397.51V572.969H52.918V397.51Z" fill="#191919" fill-opacity="0.05" />
+<g>
+<g>
+<g>
+<g>
+<mask id="mask0_5416_32349" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="105" y="376" width="86" height="86">
+<circle cx="148.171" cy="418.677" r="42.3348" fill="#191919" />
+</mask>
+<g mask="url(#mask0_5416_32349)">
+<g>
+<g>
+<rect x="105.836" y="432.789" width="84.6695" height="28.2232" fill="#FF4949" />
+<rect x="105.836" y="404.564" width="84.6695" height="28.2232" fill="#003BDE" />
+<rect x="105.836" y="376.342" width="84.6695" height="28.2232" fill="#FAFAFA" />
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g>
+<g>
+<text fill="#191919" style="white-space: pre" xml:space="preserve" font-family="Arial, Helvetica, sans-serif" font-size="42.3348" letter-spacing="0.01em"><tspan x="243.424" y="417.978">₽50,275.37</tspan></text>
+<text fill="#676767" style="white-space: pre" xml:space="preserve" font-family="Arial, Helvetica, sans-serif" font-size="37.0429" letter-spacing="0.01em"><tspan x="243.424" y="471.726">Business account ••9804</tspan><tspan x="243.424" y="519.353">Insufficient funds</tspan></text>
+</g>
+<g>
+<g>
+<g clip-path="url(#clip0_5416_32349)">
+<circle cx="1132.45" cy="429.261" r="31.7511" fill="#191919" fill-opacity="0.1" />
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g>
+<rect width="1164.21" height="190.506" transform="translate(52.918 572.969)" fill="#191919" fill-opacity="0.05" />
+<g>
+<g>
+<g>
+<g>
+<mask id="mask1_5416_32349" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="105" y="615" width="86" height="85">
+<circle cx="148.171" cy="657.411" r="42.3348" fill="#191919" />
+</mask>
+<g mask="url(#mask1_5416_32349)">
+<g>
+<g>
+<rect x="105.836" y="671.523" width="84.6695" height="28.2232" fill="#FF4949" />
+<rect x="105.836" y="643.299" width="84.6695" height="28.2232" fill="#003BDE" />
+<rect x="105.836" y="615.076" width="84.6695" height="28.2232" fill="#FAFAFA" />
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g>
+<g>
+<text fill="#191919" style="white-space: pre" xml:space="preserve" font-family="Arial, Helvetica, sans-serif" font-size="42.3348" letter-spacing="0.01em"><tspan x="243.424" y="656.712">₽120,900</tspan></text>
+<text fill="#676767" style="white-space: pre" xml:space="preserve" font-family="Arial, Helvetica, sans-serif" font-size="37.0429" letter-spacing="0.01em"><tspan x="243.424" y="710.46">Business account ••9804</tspan></text>
+</g>
+<g>
+<g>
+<g clip-path="url(#clip1_5416_32349)">
+<circle cx="1132.45" cy="667.995" r="31.7511" fill="#835DE1" />
+<circle cx="1132.45" cy="667.995" r="15.8755" fill="white" />
+</g>
+</g>
+</g>
+</g>
+</g>
+<g>
+<rect x="105.836" y="572.969" width="954.972" height="2.64592" fill="#191919" fill-opacity="0.05" />
+</g>
+</g>
+<g>
+<path d="M52.918 763.477H1217.12V890.481C1217.12 920.416 1217.12 935.384 1207.82 944.683C1198.52 953.983 1183.56 953.983 1153.62 953.983H116.42C86.4849 953.983 71.5173 953.983 62.2176 944.683C52.918 935.384 52.918 920.416 52.918 890.481V763.477Z" fill="#191919" fill-opacity="0.05" />
+<g>
+<g>
+<g>
+<g>
+<mask id="mask2_5416_32349" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="105" y="805" width="86" height="86">
+<circle cx="148.171" cy="847.919" r="42.3348" fill="#191919" />
+</mask>
+<g mask="url(#mask2_5416_32349)">
+<g>
+<g>
+<rect x="105.836" y="862.031" width="84.6695" height="28.2232" fill="#FF4949" />
+<rect x="105.836" y="833.807" width="84.6695" height="28.2232" fill="#003BDE" />
+<rect x="105.836" y="805.584" width="84.6695" height="28.2232" fill="#FAFAFA" />
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g>
+<g>
+<text fill="#191919" style="white-space: pre" xml:space="preserve" font-family="Arial, Helvetica, sans-serif" font-size="42.3348" letter-spacing="0.01em"><tspan x="243.424" y="847.22">₽375,815</tspan></text>
+<text fill="#676767" style="white-space: pre" xml:space="preserve" font-family="Arial, Helvetica, sans-serif" font-size="37.0429" letter-spacing="0.01em"><tspan x="243.424" y="900.968">Operating account ••5564</tspan></text>
+</g>
+<g>
+<g>
+<g clip-path="url(#clip2_5416_32349)">
+<circle cx="1132.45" cy="858.503" r="29.7666" stroke-width="3.96888" stroke="#191919" stroke-opacity="0.25" />
+</g>
+</g>
+</g>
+</g>
+</g>
+<g>
+<rect x="105.836" y="763.477" width="954.972" height="2.64592" fill="#191919" fill-opacity="0.05" />
+</g>
+</g>
+</g>
+</g>
+<g>
+<path d="M0 996.318H1270.04V1139.2C1270.04 1184.1 1270.04 1206.55 1256.09 1220.5C1242.14 1234.45 1219.69 1234.45 1174.79 1234.45H95.2532C50.3504 1234.45 27.899 1234.45 13.9495 1220.5C0 1206.55 0 1184.1 0 1139.2V996.318Z" fill="white" />
+<g>
+<path d="M52.918 1102.15C52.918 1077.21 52.918 1064.74 60.6677 1056.99C68.4174 1049.24 80.8904 1049.24 105.836 1049.24H1164.21C1189.15 1049.24 1201.62 1049.24 1209.37 1056.99C1217.12 1064.74 1217.12 1077.21 1217.12 1102.15V1128.61C1217.12 1153.56 1217.12 1166.03 1209.37 1173.78C1201.62 1181.53 1189.15 1181.53 1164.21 1181.53H105.836C80.8904 1181.53 68.4174 1181.53 60.6677 1173.78C52.918 1166.03 52.918 1153.56 52.918 1128.61V1102.15Z" fill="#835DE1" />
+<g>
+<text fill="white" style="white-space: pre" xml:space="preserve" font-family="Arial, Helvetica, sans-serif" font-size="47.6266" font-weight="500" letter-spacing="0em"><tspan x="539.094" y="1132.06">Select</tspan></text>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_5416_32349">
+<rect width="63.5021" height="63.5021" fill="white" transform="translate(1100.7 397.51)" />
+</clipPath>
+<clipPath id="clip1_5416_32349">
+<rect width="63.5021" height="63.5021" fill="white" transform="translate(1100.7 636.244)" />
+</clipPath>
+<clipPath id="clip2_5416_32349">
+<rect width="63.5021" height="63.5021" fill="white" transform="translate(1100.7 826.752)" />
+</clipPath>
+</defs>
+</svg></g></g>
+<defs>
+<clipPath id="clip0_5416_30066">
+<rect width="462" height="255" fill="white" />
+</clipPath>
+
+</defs>
+</svg>

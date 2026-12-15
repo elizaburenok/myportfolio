@@ -5,21 +5,28 @@ import edgeColors from './edge-colors.json'
 import samokat from '../images/logo/samokat.png'
 import sberHealth from '../images/logo/sber.jpg'
 import inviteDetailsTexture from '../assets/covers/invite-2-texture.webp'
-import outsourceScreen from '../assets/cases/outsource.png'
+import accountingPaymentPreview from '../assets/cases/accounting/tax-flow-retina-poster.webp'
+import accountingPaymentFlow from '../assets/cases/accounting/tax-flow-retina.webp'
+import accountingPaymentGroup from '../assets/cases/accounting/simplified-tax-group.webp'
+import accountingTaxGroup from '../assets/cases/accounting/tax-contributions-group.webp'
+import outsourceCover from '../assets/covers/outsource-cover.svg'
 import dateInviteScreen from '../assets/cases/date-invite.jpg'
 import inviteHome from '../assets/cases/date-invite-home.webp'
 import inviteFeed from '../assets/cases/date-invite-feed.webp'
 import inviteIntro from '../assets/cases/date-invite-intro.webp'
 import inviteCards from '../assets/cases/date-invite-cards.webp'
 import pulseDashboard from '../assets/cases/pulse-dashboard.jpg'
+import clientsRisksCover from '../assets/covers/clients-risks-cover.svg'
 import pulseDetail from '../assets/cases/pulse-sphere-detail.webp'
-import pulseScreen from '../assets/cases/pulse-dark-sphere.jpg'
+import pulseScreen from '../assets/covers/pulse-risks-en.jpg'
+import pulseSphereLoop from '../assets/cases/pulse-sphere-loop.gif'
 import hypothesisScreen from '../assets/cases/hypothesis-details-full.jpg'
-import accountingScreen from '../assets/covers/drawer.webp'
-import accountingSignIn from '../assets/covers/signIn.webp'
+import hypothesisActiveSession from '../assets/cases/hypothesis-active-session.jpg'
+import hypothesisCover from '../assets/covers/hypothesis-testing-cover.svg'
 import conceptCarPhoto from '../assets/covers/concept-car-photo.webp'
 import outsourceCard from '../assets/covers/outsource-card.webp'
 import taxSavingsCard from '../assets/covers/tax-savings-card.webp'
+import moneySavingsCover from '../assets/covers/money-savings-cover.svg'
 import selectedWorkCover from '../assets/covers/selected-work.webp'
 import taxSavingsImage from '../assets/cases/tax-savings.png'
 import taxSavingsIllustration from '../assets/cases/tax-savings-tasks.png'
@@ -35,7 +42,10 @@ export const categories = [
 export interface Project {
   id: string
   title: string
+  status?: 'in-progress'
   image: string
+  animatedPreview?: string
+  cardImage?: string
   coverRegion?: CoverRegion
   texture?: string
   edge: string
@@ -43,8 +53,9 @@ export interface Project {
   role?: string
   overview?: { feature: string; goal?: string; result?: string }
   prototypeUrl?: string
+  prototypeLabel?: string
   Story?: import('react').ComponentType
-  sections?: { title: string; body: string }[]
+  sections?: { title: string; body: string; image?: string; imageAlt?: string }[]
   gallery?: { image: string; alt: string }[]
 }
 
@@ -55,18 +66,27 @@ const cover = (name: string) => images[`../assets/projects/${name}.svg`]
 export const showcaseProjects: Project[] = [
   { id: 'intro', coverRegion: [.18, .16, .63, .53], title: 'Selected work', image: selectedWorkCover, texture: conceptCarPhoto, edge: '#a19a91' },
   {
-    id: 'hypothesis-testing', coverRegion: [.30, .08, .26, .45], title: 'Prototype Hypothesis Testing', image: hypothesisScreen, texture: hypothesisScreen, edge: '#c4bbb5',
+    id: 'hypothesis-testing', coverRegion: [.30, .08, .26, .45], title: 'Prototype Hypothesis Testing', image: hypothesisScreen, cardImage: hypothesisCover, texture: hypothesisScreen, edge: '#c4bbb5',
+    prototypeUrl: 'https://elizaburenok.github.io/hypothesis-testing-demo/',
+    prototypeLabel: 'Try moderator prototype',
     overview: {
-      feature: 'A workspace for testing hypotheses with prototypes.',
-      goal: 'Use observed behaviour to guide design decisions.',
-      result: 'A working tool for sessions, notes, screenshots, and hypothesis comparisons.',
+      feature: 'A workspace for moderated prototype testing.',
+      goal: 'Keep hypotheses, observations, and results together.',
+      result: 'A working local pilot for sessions and evidence review.',
     },
+    sections: [
+      { title: 'From a prototype to a research session', body: 'I built a workspace around the questions a researcher wants to test. Each project brings together a prototype link, a participant task, and a set of hypotheses. Researchers can organize projects into folders and return to the sessions and evidence collected for each one.' },
+      { title: 'A concrete question to test', body: 'The accounting pilot asked where an owner would first go to request a document from their accountant. Would they choose the Create task button, open the chat, or use another route? The participant received a task to complete, while the moderator kept the hypothesis and observations alongside the session.' },
+      { title: 'Supporting the moderator during the task', body: 'The moderator starts a named session, shares its prototype link, and records observations against the relevant hypothesis and action. The integrated accounting prototype records marked actions and screen states automatically. Other prototype links support manual action logging. A preview of the starting screen helps the moderator stay oriented, and connection status shows when the integrated prototype is ready to record.', image: hypothesisActiveSession, imageAlt: 'Moderator workspace with the participant task, hypotheses, a prototype preview, connection status, and observation notes' },
+      { title: 'Keeping conclusions connected to evidence', body: 'After the task, the researcher reviews the participant’s path, adds notes and screenshots to actions or hypotheses, and assesses each hypothesis. Participant background is stored separately from action notes. The project view brings session results together so researchers can compare observations across participants and revisit the evidence behind a conclusion.' },
+      { title: 'A working local pilot', body: 'The implemented flow covers project setup, session launch, observations, hypothesis assessment, and review. Results persist between server restarts, and a project export includes sessions, actions, notes, and screenshots in JSON. The pilot runs locally, with automatic action recording available for the integrated accounting prototype. It provides a practical foundation for testing the research workflow and refining it through use.' },
+    ],
   },
   {
     prototypeUrl: './prototypes/date-invite/index.html',
     id: 'invite', coverRegion: [.39, .13, .22, .39], title: 'Date Invite', image: dateInviteScreen, texture: dateInviteScreen, edge: '#a5a89a',
     overview: {
-      feature: 'Save favourite places and send date invitations in a digital envelope.',
+      feature: 'Send saved places as invitations in a digital envelope.',
     },
     gallery: [
       { image: inviteHome, alt: 'The Telegram builder home screen with the envelope and saved places library' },
@@ -77,16 +97,16 @@ export const showcaseProjects: Project[] = [
   },
   {
     prototypeUrl: './prototypes/tax-savings/index.html',
-    id: 'interface-1', coverRegion: [.07, .24, .86, .42], title: 'Tax Savings — Contextual Promotion', image: taxSavingsImage, texture: taxSavingsCard, edge: '#9d98ac',
+    id: 'interface-1', coverRegion: [.07, .24, .86, .42], title: 'Money savings', status: 'in-progress', image: taxSavingsImage, cardImage: moneySavingsCover, texture: taxSavingsCard, edge: '#9d98ac',
     gallery: [
       { image: taxSavingsIllustration, alt: 'Tax Savings promotional illustration' },
       { image: taxSavingsActivation, alt: 'Tax Savings activation from the tax payment page' },
       { image: taxSavingsOffer, alt: 'Tax Savings promotional dialog' },
     ],
     overview: {
-      feature: 'Tax Savings offers within paid-plan accounting tasks.',
-      goal: 'Increase activation without disrupting tax payments.',
-      result: 'Offers designed for tasks and completed payments. Activation impact unmeasured.',
+      feature: 'Tax Savings offers within paid-plan tasks.',
+      goal: 'Increase activation without interrupting payments.',
+      result: 'Offers for tasks and paid bills. Activation impact unmeasured.',
     },
     sections: [
       { title: 'Choosing the moment', body: 'Around 8,000 existing paid-plan clients had not activated Tax Savings. Upcoming tasks offered a frequent touchpoint to explain its future value. A second offer appeared after tax payment, protecting completion of the main task.' },
@@ -95,29 +115,29 @@ export const showcaseProjects: Project[] = [
   },
   {
     prototypeUrl: 'https://outsourcing-henna.vercel.app/home',
-    id: 'accounting', coverRegion: [.10, .09, .80, .72], title: 'Outsource — Online Accounting', image: outsourceScreen, texture: outsourceCard, edge: '#9f99b2',
+    id: 'accounting', coverRegion: [.10, .09, .80, .72], title: 'Personal online accounting', image: accountingPaymentPreview, animatedPreview: accountingPaymentFlow, cardImage: outsourceCover, texture: outsourceCard, edge: '#9f99b2',
     description: 'An outsourced accounting service for businesses with employees. A personal accountant manages the books and prepares payments. The client sees what is due, when to pay, and what needs their attention.',
     role: 'Senior Product Designer · Tochka Bank',
     overview: {
-      feature: 'A shared workspace for business owners and their personal accountants, with payments grouped by tax and payroll obligations.',
-      goal: 'Help owners see whether everything is up to date and what needs their attention.',
-      result: 'In usability testing, 12 out of 14 participants found how to pay a bill without getting stuck.',
+      feature: 'A shared workspace for owners and accountants to manage payments.',
+      goal: 'Show what’s up to date and what needs attention.',
+      result: '433 new service connections in November, 94% of target.',
     },
     Story: OutsourceStory,
     gallery: [
-      { image: accountingScreen, alt: 'Accounting interface with payment details' },
-      { image: accountingSignIn, alt: 'Introduction to the personal accounting service' },
-      { image: cover('accounting'), alt: 'An accounting product interface' },
+      { image: accountingPaymentGroup, alt: 'Simplified-tax payment group with two quarterly bills and a Pay all action' },
+      { image: accountingTaxGroup, alt: 'Tax and contribution group showing overdue bills alongside upcoming payments' },
     ],
   },
   { id: 'invite-1', coverRegion: [.36, .36, .28, .23], title: 'Invite · Exploration', image: cover('invite-1'), edge: '#97a7ae' },
   {
     prototypeUrl: './prototypes/accounting-risks/index.html',
-    id: 'risks', coverRegion: [.075, .155, .85, .53], title: 'Pulse — Accounting Risks', image: pulseDashboard, texture: pulseDashboard, edge: '#fff',
+    id: 'risks', coverRegion: [.075, .155, .85, .53], title: "Clients' risks", image: pulseScreen, cardImage: clientsRisksCover, texture: pulseScreen, edge: '#fff',
+    animatedPreview: pulseSphereLoop,
     overview: {
-      feature: 'An accounting dashboard that shows what was checked, what needs attention, and where to act.',
-      goal: 'Help business owners answer “Is everything in order?” before a deadline or a gap in their records becomes a problem.',
-      result: 'Early analytics recorded a 43% page-click rate across 9,619 Pulse sessions.',
+      feature: 'A dashboard of accounting checks, risks, and next steps.',
+      goal: 'Help owners spot issues before deadlines.',
+      result: '43% page-click rate across 9,619 sessions in early use.',
     },
     gallery: [
       { image: pulseScreen, alt: 'Early concept with an animated green sphere, accounting categories below, and upcoming payments on the right' },

@@ -1,0 +1,85 @@
+/* Плавающий служебный тумблер сценариев — левый нижний угол, поверх контента.
+   Не элемент продукта: помечен нейтральным «Демо-сценарий». */
+.scn {
+  position: fixed;
+  left: var(--spacing-6x);
+  bottom: var(--spacing-6x);
+  z-index: 90;
+  box-sizing: border-box;
+  width: 264px;
+  max-width: calc(100vw - 48px);
+  max-height: min(50vh, 420px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2x, 8px);
+  padding: var(--spacing-4x, 16px);
+  background: var(--color-bg-default);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--rounding-4-5x);
+  box-shadow: var(--shadow-surface-card);
+}
+
+.scn__label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-primitive-secondary);
+}
+
+.scn__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
+}
+
+.scn__toggle {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -4px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-primitive-secondary);
+  cursor: pointer;
+}
+
+.scn__toggle:hover { background: rgba(25, 25, 25, .06); }
+.scn__toggle:focus-visible { outline: 2px solid #835de1; outline-offset: 3px; }
+
+.scn__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2x, 8px);
+}
+
+.scn__content[hidden] { display: none; }
+
+.scn--collapsed {
+  width: auto;
+  padding: 12px;
+  overflow: visible;
+}
+
+.scn--collapsed .scn__toggle { margin: 0; }
+
+.scn__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-1x);
+}
+
+@media (max-width: 600px) {
+  .scn {
+    position: static;
+    width: auto;
+    max-width: none;
+    max-height: none;
+    margin: var(--space-8x) var(--space-5x);
+  }
+}

@@ -1,0 +1,353 @@
+.av {
+  display: flex;
+  flex-direction: column;
+}
+
+.av > [data-coach='pay'] {
+  margin-bottom: var(--space-4x);
+}
+
+/* ---------- Тумблер-снимок (служебный контрол прототипа, не часть продукта) ---------- */
+.av__snapshot {
+  position: fixed;
+  left: var(--space-4x);
+  bottom: var(--space-4x);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1x);
+  padding: var(--space-2x);
+  border: 1px dashed var(--color-bg-neutral-2);
+  border-radius: var(--radius-4x);
+  background: var(--color-container-default);
+  opacity: 0.55;
+  transition: opacity 0.12s ease;
+}
+
+.av__snapshot:hover {
+  opacity: 1;
+}
+
+.av__snapshot-label {
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+  color: var(--color-primitive-secondary);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-m);
+}
+
+.av__snapshot-tabs {
+  display: flex;
+  gap: var(--space-2x);
+}
+
+/* ---------- Хедер ---------- */
+.av__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1x);
+}
+
+.av__amount {
+  font-size: var(--font-size-6xl);
+  line-height: var(--line-height-6xl);
+  font-weight: var(--font-weight-demi-bold);
+  color: var(--color-primitive-primary);
+  letter-spacing: var(--letter-spacing-m);
+}
+
+.av__amount-label {
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-s);
+  color: var(--color-primitive-secondary);
+}
+
+/* ---------- Кнопка «Создать задачу» (Кейс 2) ---------- */
+/* DS HeaderButton (Secondary) — пилюля высотой 40, сама ужимается по контенту. */
+.av__create {
+  display: flex;
+  margin-bottom: var(--space-4x);
+}
+
+/* ---------- Заголовок блока «Платежи» + сегменты (Кейс 2) ---------- */
+.av__pay-head {
+  padding: var(--space-4x) var(--space-5x) var(--space-2x);
+}
+
+.av__pay-title {
+  font-size: var(--font-size-l);
+  line-height: var(--line-height-l);
+  font-weight: var(--font-weight-demi-bold);
+  color: var(--color-primitive-primary);
+}
+
+/* ---------- Вкладки ---------- */
+/* Раскладку и типографику задаёт компонент Tabs (@ds/components/Tabs);
+   здесь только отступы, т.к. вкладки теперь лежат внутри карточки списка (см. макет). */
+.av__tabs {
+  padding: var(--space-4x) var(--space-5x) var(--space-3x);
+}
+
+/* ---------- Список платежей ---------- */
+.av__list {
+  padding-bottom: var(--space-2x);
+}
+
+/* Строки навигатора разделены только отступом (gap строки Cell), без линий-разделителей —
+   как в макете. Класс используется в других списках платежей (напр. дровер просроченных). */
+.av__divider {
+  height: 1px;
+  background: var(--color-bg-neutral-2);
+}
+
+/* Квартальный аванс УСН — форвардный платёж (срок 28 октября), вне «в августе». */
+.av__row--quarter .pay-note {
+  color: var(--color-primitive-secondary);
+}
+
+/* Строка «просрочено» — кликабельный триггер на всю ширину (открывает дровер). */
+.av__overdue-head {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.av__empty {
+  padding: var(--space-4x) 0;
+  font-size: var(--font-size-s);
+  color: var(--color-primitive-secondary);
+}
+
+/* Кнопка «Показать все» — последняя строка внутри карточки списка. */
+.av__show-all {
+  padding: var(--space-2x) var(--space-5x) var(--space-5x);
+}
+
+.av__show-all-btn {
+  max-width: none;
+  min-height: var(--space-10x);
+}
+
+/* иконка-категория — тот же размер (40×40), что у лого платежа (pay-logo), для единой сетки
+   строк; форма — superellipse (squircle), как у DS-логотипов, а не круг. Скоуп `.av` нужен,
+   чтобы перебить глобальный `.pay-icon` из payment-row.css (круг). */
+.av .pay-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-10x);
+  height: var(--space-10x);
+  border-radius: 50%;
+  corner-shape: squircle;
+}
+
+.av .pay-icon--error {
+  background: var(--color-bg-warning-1);
+  color: var(--color-primitive-error);
+}
+
+/* Лого-иконка категории платежа (@ds/src/logo) — сама содержит фон и знак. */
+.pay-logo {
+  display: block;
+  width: var(--space-10x);
+  height: var(--space-10x);
+  flex-shrink: 0;
+}
+
+.pay-logo--muted {
+  opacity: 0.5;
+  filter: grayscale(1);
+}
+
+/* Лого с бейджем-часами — платёж «ещё считается» (напр. налог по УСН до расчёта). */
+.pay-logo-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.pay-badge {
+  position: absolute;
+  top: calc(-1 * var(--space-0-5x));
+  right: calc(-1 * var(--space-0-5x));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-4x);
+  height: var(--space-4x);
+  border-radius: 50%;
+  background: var(--color-category-flamingo);
+  color: var(--color-primitive-default-fixed);
+  border: 2px solid var(--color-container-default);
+  box-sizing: border-box;
+}
+
+.pay-title {
+  font-weight: var(--font-weight-medium);
+}
+
+.pay-note {
+  color: var(--color-primitive-secondary);
+}
+
+.pay-note--overdue {
+  color: var(--color-primitive-error);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Подпись группы, полностью уплаченной (напр. «Сотрудники» после закрытия всех платежей). */
+.pay-note--done {
+  color: var(--color-primitive-success);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Галочка-статус справа у полностью уплаченной группы (вместо суммы). */
+.pay-check {
+  color: var(--color-primitive-success);
+}
+
+.pay-amount {
+  font-size: var(--font-size-m);
+  line-height: var(--line-height-m);
+  font-weight: var(--font-weight-demi-bold);
+  color: var(--color-primitive-primary);
+  white-space: nowrap;
+}
+
+.pay-amount--done {
+  color: var(--color-primitive-neutral-4);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Предварительная сумма УСН (кейс 2): сумма сверху, подпись «Предварительно» снизу. */
+.pay-amount-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.pay-amount-caption {
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-s);
+  color: var(--color-primitive-secondary);
+}
+
+/* Кликабельная строка платежа (ведёт на страницу уплаты). */
+.pay-row-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* ---------- Плитки разделов ---------- */
+.av__cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4x);
+  margin-bottom: var(--space-8x);
+}
+
+/* Обёртка-якорь коуча вокруг плитки: тянется как обычная ячейка сетки. */
+.av__card-cell {
+  display: flex;
+}
+
+.av__card-cell > .section-card {
+  flex: 1;
+}
+
+.section-card {
+  padding: var(--space-4x);
+  min-height: var(--space-18x);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6x);
+}
+
+.section-card--clickable {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.section-card--clickable:hover {
+  background: var(--color-bg-neutral-1);
+}
+
+.section-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2x);
+  width: 100%;
+}
+
+.section-card__icon {
+  color: var(--color-primitive-primary);
+  display: inline-flex;
+}
+
+/* Счётчик-бейдж (напр. отчёты, ждущие ответа). Токены — из DS. */
+.section-card__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--space-4x);
+  height: var(--space-4x);
+  padding: 0 var(--space-1x);
+  border-radius: var(--radius-2-5x);
+  background: var(--color-primitive-error);
+  color: var(--color-primitive-primary-on-inverse);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+  font-weight: var(--font-weight-demi-bold);
+}
+
+/* Текстовый бейдж-пилюля (напр. «Новое») — нейтральный тон из токенов DS. */
+.section-card__tag {
+  display: inline-flex;
+  align-items: center;
+  height: var(--space-5x);
+  padding: 0 var(--space-2x);
+  border-radius: var(--radius-10x);
+  background: var(--color-bg-neutral-2);
+  color: var(--color-primitive-secondary);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-xs);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.section-card__title {
+  font-size: var(--font-size-m);
+  line-height: var(--line-height-m);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primitive-primary);
+}
+
+.section-card__note {
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-s);
+  color: var(--color-primitive-secondary);
+  margin-top: var(--space-0-5x);
+}
+
+/* ---------- Ссылки ---------- */
+.av__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6x);
+  margin-top: 32px;
+}

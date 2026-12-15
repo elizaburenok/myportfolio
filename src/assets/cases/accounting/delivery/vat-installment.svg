@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="462" height="255" viewBox="0 0 462 255" fill="none">
+<g>
+<rect width="462" height="255" fill="#F0F0F0" />
+<g filter="url(#filter0_d_5416_30053)">
+<rect x="38" y="65" width="385" height="126" rx="20" fill="white" />
+<g>
+<g>
+<g>
+<text fill="#676767" style="white-space: pre" xml:space="preserve" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="500" letter-spacing="0.01em"><tspan x="62" y="100.736">Q2 2026</tspan></text>
+</g>
+</g>
+</g>
+<g>
+<g>
+<g>
+<g>
+<g>
+<mask id="mask0_5416_30053" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="62" y="129" width="40" height="40">
+<path d="M82 129C95.6364 129 102 135.364 102 149C102 162.636 95.6364 169 82 169C68.3636 169 62 162.636 62 149C62 135.364 68.3636 129 82 129Z" fill="#191919" />
+</mask>
+<g mask="url(#mask0_5416_30053)">
+<g>
+<rect x="62" y="129" width="40" height="40" fill="#A8A3F1" />
+<g>
+<path d="M88.667 150.667C91.4284 150.667 93.667 152.906 93.667 155.667C93.667 158.428 91.4284 160.667 88.667 160.667C85.9056 160.667 83.667 158.428 83.667 155.667C83.667 152.906 85.9056 150.667 88.667 150.667ZM76.167 139C76.6272 139 76.9831 139.396 77.2041 139.8C77.4872 140.317 78.0362 140.667 78.667 140.667C79.2977 140.667 79.8468 140.317 80.1299 139.8C80.3509 139.396 80.7068 139 81.167 139H82.834C83.294 139 83.6492 139.396 83.8701 139.8C84.1531 140.317 84.7031 140.667 85.334 140.667C85.9647 140.667 86.5139 140.317 86.7969 139.8C87.0179 139.396 87.3738 139 87.834 139H89.5C89.9602 139 90.334 139.374 90.334 139.834V149.21C89.8013 149.073 89.2425 149 88.667 149C84.9851 149 82 151.985 82 155.667C82 156.882 82.327 158.019 82.8945 159H77C75.1592 159 73.667 157.508 73.667 155.667V139.834C73.667 139.374 74.0399 139 74.5 139H76.167ZM90.334 156.5C89.8737 156.5 89.5 156.874 89.5 157.334C89.5002 157.794 89.8739 158.167 90.334 158.167C90.794 158.167 91.1668 157.794 91.167 157.334C91.167 156.874 90.7941 156.5 90.334 156.5ZM90.7754 153.559C90.5313 153.315 90.1357 153.315 89.8916 153.559L86.5586 156.892C86.3145 157.136 86.3145 157.531 86.5586 157.775C86.8027 158.019 87.1983 158.019 87.4424 157.775L90.7754 154.442C91.0195 154.198 91.0195 153.803 90.7754 153.559ZM87 153.167C86.54 153.167 86.1672 153.54 86.167 154C86.167 154.46 86.5399 154.834 87 154.834C87.4602 154.834 87.834 154.46 87.834 154C87.8338 153.54 87.4601 153.167 87 153.167ZM78.667 149.834C78.2068 149.834 77.834 150.207 77.834 150.667C77.834 151.127 78.2068 151.5 78.667 151.5H81.167C81.6272 151.5 82 151.127 82 150.667C82 150.207 81.6272 149.834 81.167 149.834H78.667ZM78.667 145.667C78.2069 145.667 77.8342 146.04 77.834 146.5C77.834 146.96 78.2068 147.334 78.667 147.334H85.334C85.7941 147.334 86.167 146.96 86.167 146.5C86.1668 146.04 85.794 145.667 85.334 145.667H78.667Z" fill="white" />
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<g>
+<text fill="#191919" style="white-space: pre" xml:space="preserve" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="500" letter-spacing="0em"><tspan x="114" y="146.453">VAT: third installment for Q2</tspan></text>
+<text fill="#676767" style="white-space: pre" xml:space="preserve" font-family="Arial, Helvetica, sans-serif" font-size="14" letter-spacing="0.01em"><tspan x="114" y="167.019">₽14,443</tspan></text>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_5416_30053" x="22" y="53" width="417" height="158" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+<feOffset dy="4" />
+<feGaussianBlur stdDeviation="8" />
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0" />
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_5416_30053" />
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_5416_30053" result="shape" />
+</filter>
+</defs>
+</svg>

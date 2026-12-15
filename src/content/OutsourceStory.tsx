@@ -1,29 +1,84 @@
+import chatDeadline from '../assets/cases/accounting/chat-deadline.webp'
+import homepagePrototype from '../assets/cases/accounting/homepage-prototype.png'
+import categoryPrototype from '../assets/cases/accounting/tested-grid.webp'
+import monthEndTotal from '../assets/cases/accounting/month-end-total.png'
+import simplifiedTax from '../assets/cases/accounting/simplified-tax-group.webp'
+import taxContributions from '../assets/cases/accounting/tax-contributions-group.webp'
+import flowMap from '../assets/cases/accounting/user-flow-map.png'
+
 export function OutsourceStory() {
   return <>
     <section className="story-section">
-      <h3>Context</h3>
-      <p>Tochka offered businesses with up to 130 employees and ₽490 million in revenue a personal accountant to keep their books and prepare payments. <strong>Almost all collaboration happened in a support chat.</strong></p>
+      <h2>Payment instructions got buried in chat</h2>
+      <p>Tochka’s personal accounting service had 120 active clients before the redesign. A dedicated accountant kept the books and prepared tax filings. Owners shared documents, reviewed bills, and decided when to pay. Most collaboration happened in a support chat.</p>
+      <p>Payment instructions shared the thread with documents, signatures, and other requests. As a deadline approached, owners had to find an earlier message or ask their accountant to send the details again.</p>
+      <figure className="accounting-story-image">
+        <img src={chatDeadline} loading="lazy" width="1440" height="900" alt="An owner asks for the tax payment details again on the day the bill is due, after exchanging documents with the accountant in the same chat." />
+        <figcaption>A prepared tax bill could still leave the owner searching for the next step.</figcaption>
+      </figure>
+    </section>
+    <section className="story-section">
+      <h2>My role and the two-month deadline</h2>
+      <p>As the senior product designer, I researched recurring client requests, compared accounting services, and turned the findings into job stories. I designed the workspace architecture, built prototypes, moderated usability sessions, and prepared the screens and interaction rules for development.</p>
+      <p>We had two months to launch. Another bank was due to join the service, so both accounting teams needed a shared workspace. The architecture also had to accommodate onboarding, bank and marketplace connections, and future requests alongside payments.</p>
+    </section>
+    <section className="story-section">
+      <h2>Finding the owner’s next decision</h2>
+      <p>I grouped support requests by what owners wanted to achieve, traced tax calculations through to the payment task, and reviewed comparable services. Two needs kept appearing—checking that everything was up to date and understanding what required the owner’s attention.</p>
+      <p>My hypothesis was that bringing prepared payments together would help owners review their accountant’s work in one visit. I explored payment statuses, a single payment list, and category cards, then tested two homepage prototypes to see where owners looked first.</p>
+      <div className="accounting-story-comparison">
+        <figure className="accounting-story-image">
+          <img src={homepagePrototype} loading="lazy" width="4080" height="2292" alt="Payment-list prototype with amounts, due dates, and a monthly total beside the list." />
+          <figcaption>A payment list made amounts and deadlines easy to scan.</figcaption>
+        </figure>
+        <figure className="accounting-story-image">
+          <img src={categoryPrototype} loading="lazy" width="4080" height="2292" alt="Category-card prototype with employee payments, VAT, reporting, and tax, highlighting overdue employee payments." />
+          <figcaption>Category cards drew attention to warnings but needed more explanation.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section className="story-section">
+      <h2>What usability testing changed</h2>
+      <p>In testing, 12 of 14 participants found how to pay a bill without getting stuck. The familiar payment pattern helped, while the sessions exposed details that needed clearer treatment.</p>
       <ul>
-        <li><strong>Setup lacked visibility.</strong> Owners connected their other banks and marketplaces to provide income data. Their accountant couldn’t see which connections were ready.</li>
-        <li><strong>Complex requests lived in chat.</strong> Getting an electronic signature involved choosing a type, completing an application, and waiting for approval.</li>
-        <li><strong>The service needed to scale.</strong> A planned integration with another major bank required a reliable platform for both accounting teams.</li>
+        <li>Owners used the total to decide how much money to leave in their account. I placed it beside the payments and labelled what it covered and when it was needed.</li>
+        <li>Owners wanted to settle several bills together. I put “Pay all” inside the group, where they could review exactly which bills it would pay.</li>
+        <li>A shortcut sent single-bill groups straight to payment while other groups opened a drawer. I made every row open its group first so the same interaction had a consistent outcome.</li>
       </ul>
+      <figure className="accounting-story-image">
+        <img src={monthEndTotal} loading="lazy" width="3840" height="2160" alt="The tested accounting homepage with a total of ₽136,250 to set aside by month-end for taxes and contributions." />
+        <figcaption>The total answered a budgeting question as well as a payment question.</figcaption>
+      </figure>
     </section>
     <section className="story-section">
-      <h3>Design challenges</h3>
-      <h4>Understanding when the owner needed to step in</h4>
-      <p>I brought experience in self-service accounting to an established service team, supported by engineers responsible for accounting and tax calculations. Designing for larger businesses that delegated this work raised a new question. <em>Once the accountant takes over, what still lands on the owner’s desk?</em></p>
-      <p>I compared sole proprietors and limited liability companies, studied recurring requests to accountants, and grouped them into two jobs. Owners wanted to <strong>confirm everything was up to date</strong> and <strong>know what needed their attention</strong>.</p>
-      <p>I investigated client difficulties, reviewed comparable products, built a concept, and ran usability sessions. I established regular user research and agreed with my manager to collect data after release. Then I translated the findings into a delivery backlog for the team and myself.</p>
-      <h4>Building one architecture for two client profiles</h4>
-      <p>A tight timeline meant designing for sole proprietors and companies in parallel. I built a shared architecture around <em>Have I made every payment that’s due?</em> Amounts, deadlines, and payment status formed a consistent structure that accommodated both an individual owner’s taxes and an employer’s payroll obligations.</p>
+      <h2>One architecture for different tax obligations</h2>
+      <p>I mapped the tax types for limited companies and sole proprietors, grouping payments into simplified tax, VAT, and employee obligations. The homepage showed amounts, deadlines, and payment status. Opening a group revealed individual bills, including overdue items alongside payments due later.</p>
+      <div className="accounting-story-comparison">
+        <figure className="accounting-story-image">
+          <img src={simplifiedTax} loading="lazy" width="3840" height="2160" alt="Simplified-tax drawer showing two quarterly bills totalling ₽61,000 and a Pay all button." />
+          <figcaption>Owners could review both quarterly bills before paying the group.</figcaption>
+        </figure>
+        <figure className="accounting-story-image">
+          <img src={taxContributions} loading="lazy" width="2880" height="1620" alt="Tax and contribution group distinguishing overdue property and vehicle taxes from a contribution due later." />
+          <figcaption>Group warnings led to the specific bills that needed attention.</figcaption>
+        </figure>
+      </div>
     </section>
     <section className="story-section">
-      <h3>The decision I’m most proud of</h3>
-      <p>The bank’s established task list prompted clients to pay taxes or submit reports. My research showed that owners expected their accountant to close those tasks. I designed a payments view around the actions owners still needed to take.</p>
-      <p>I grouped payments into <strong>simplified tax (УСН), VAT, and employee-related payments</strong>. I broke tasks into individual payments and defined their statuses and display rules, keeping current and overdue payments easy to find. Each payment opened into its details.</p>
-      <p>Product managers who had tested similar layouts elsewhere were skeptical. I pushed to test with our own clients. <strong>12 of 14 participants found how to pay a bill without getting stuck.</strong> They also found the experience familiar from their self-service product.</p>
-      <p>The results showed our team the value of testing established patterns against the needs of the people using this service.</p>
+      <h2>Taking the flow through development</h2>
+      <p>I specified what each row opened, which amount and deadline it showed, and how overdue items affected a group’s status. The handoff covered paying an individual bill, settling a group, choosing an account, and handling payment success or failure.</p>
+      <p>I also created a skill that mapped Figma frames to steps in the user flow. The team could follow a payment from start to finish and trace the branches when something went wrong.</p>
+      <figure className="accounting-story-image">
+        <a href="https://www.figma.com/design/GkgjSvgnazNklJKlKwV2PT/?node-id=4059-19806" target="_blank" rel="noopener noreferrer">
+          <img src={flowMap} loading="lazy" width="4096" height="1914" alt="Payment flow map connecting Figma screens through access checks, payment statuses, and success or failure branches." />
+        </a>
+        <figcaption>The flow map connected interface screens to the rules behind them.</figcaption>
+      </figure>
+    </section>
+    <section className="story-section">
+      <h2>Release and early results</h2>
+      <p>We released the grouped payment navigator for companies and designed the flows for sole proprietors to follow. In November, after the redesign, the service recorded 433 new connections—94% of the target of 460. Some partner connections were still being reconciled, and delayed activations had yet to appear in the dashboard.</p>
+      <p>To evaluate the payment experience after launch, we agreed to track group opens, payment completion, and the share of payment tasks settled through “Pay all”. These measures would connect navigation choices to completed work.</p>
     </section>
   </>
 }

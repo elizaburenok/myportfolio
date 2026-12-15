@@ -211,7 +211,9 @@ export function ProjectDialog({ project, onClose, reduced }: { project: Project;
       {project.Story && <project.Story />}
       {project.sections?.map(section => <section className="story-section" key={section.title}><h3>{section.title}</h3><p>{section.body}</p></section>)}
     </article>
-    {project.prototypeUrl && <a className="social-links story-prototype" href={project.prototypeUrl} target="_blank" rel="noopener noreferrer">
+    {project.id === 'accounting' ? <a className="social-links story-prototype" href={document.documentElement.dataset.portfolioStyle === 'cream' ? '?case=accounting&style=cream' : '?case=accounting'}>
+      Open interactive case study →
+    </a> : project.prototypeUrl && <a className="social-links story-prototype" href={project.prototypeUrl} target="_blank" rel="noopener noreferrer">
       View full prototype
     </a>}
   </dialog>
