@@ -116,9 +116,10 @@ function ProjectGallery() {
 
   return <section className="work-gallery" aria-label="Projects">
     <div ref={rowRef} className="work-cards" data-layout="strip">
-      {featuredProjects.map(({ id, title, summary, project }) => <article key={id} className="work-card" data-project={id} data-status={project.status}>
+      {featuredProjects.map(({ id, title, summary, project }, index) => <article key={id} className="work-card" data-project={id} data-status={project.status}>
         <div className="work-media">
-          <img className="work-image" src={project.cardImage ?? project.image} alt={project.overview?.feature} />
+          <img className="work-image" src={project.cardImage ?? project.image} alt={project.overview?.feature}
+            loading={index === 0 ? 'eager' : 'lazy'} decoding="async" fetchPriority={index === 0 ? 'high' : 'auto'} />
           {project.status === 'in-progress' && <span className="work-status" id={`work-status-${id}`}>In progress</span>}
           <div className="work-description">
             <h3>{title}</h3>

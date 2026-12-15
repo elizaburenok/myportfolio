@@ -4,6 +4,7 @@ import { useReducedMotion } from './useReducedMotion'
 
 export function ProjectPage({ project, cream }: { project: Project; cream: boolean }) {
   const [imageIndex, setImageIndex] = useState(0)
+  const [animationReady, setAnimationReady] = useState(false)
   const reduced = useReducedMotion()
   const images = [{ image: project.image, alt: `${project.title} — project preview` }, ...(project.gallery ?? [])]
   const overview = [
@@ -85,16 +86,20 @@ export function ProjectPage({ project, cream }: { project: Project; cream: boole
         {overview.map(([title, body]) => <div className="story-overview-item" key={title}><h3>{title}</h3><p>{body}</p></div>)}
       </section>
       <figure className="case-page-image">
-        <picture>
-          {imageIndex === 0 && project.animatedPreview &&
-            <source media="(prefers-reduced-motion: no-preference)" srcSet={project.animatedPreview} />}
-          <img src={images[imageIndex].image} alt={images[imageIndex].alt} />
-        </picture>
+        <img src={images[imageIndex].image} alt={images[imageIndex].alt} decoding="async" fetchPriority="high" />
+        {imageIndex === 0 && project.animatedPreview && !reduced &&
+          <img className={`case-page-animation${animationReady ? ' is-ready' : ''}`} src={project.animatedPreview}
+            alt="" aria-hidden="true" loading="lazy" decoding="async" fetchPriority="low"
+            onLoad={() => setAnimationReady(true)} />}
       </figure>
       {images.length > 1 && <nav className="story-gallery-controls" aria-label="Project images">
         {images.map((image, index) => <button key={image.alt} className={`story-gallery-page${index === imageIndex ? ' is-current' : ''}`}
           aria-label={`Image ${index + 1} of ${images.length}`} aria-current={index === imageIndex ? 'page' : undefined}
-          onClick={() => setImageIndex(index)}>{index + 1}</button>)}
+          onClick={() => {
+            if (index === imageIndex) return
+            setAnimationReady(false)
+            setImageIndex(index)
+          }}>{index + 1}</button>)}
       </nav>}
       {project.Story && <project.Story />}
       {project.sections?.map(section => <section className="story-section" key={section.title}>
