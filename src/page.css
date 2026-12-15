@@ -535,8 +535,10 @@ html[data-portfolio-style='cream'] .case-page-header { background: rgb(248 246 2
 .case-page-title-row .case-back-icon { position: static; flex-shrink: 0; }
 .case-page-header h1 { margin: 0; font-size: 18px; line-height: 1.15; font-weight: 500; }
 .case-page-header a { color: inherit; }
-.case-page-image { margin: 0; }
+.case-page-image { position: relative; margin: 0; }
 .case-page-image img { display: block; width: 100%; max-height: 75svh; object-fit: contain; border-radius: 16px; }
+.case-page-image .case-page-animation { position: absolute; inset: 0; height: 100%; opacity: 0; pointer-events: none; }
+.case-page-image .case-page-animation.is-ready { opacity: 1; }
 .case-page .story-section { margin: 48px auto; }
 .case-page .story-section h2 { font-size: 24px; font-weight: 500; }
 .case-page .story-section p + p { margin-top: 16px; }

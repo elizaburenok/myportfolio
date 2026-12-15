@@ -1,10 +1,10 @@
-import chatDeadline from '../assets/cases/accounting/chat-deadline.webp'
-import homepagePrototype from '../assets/cases/accounting/homepage-prototype.png'
-import categoryPrototype from '../assets/cases/accounting/tested-grid.webp'
-import monthEndTotal from '../assets/cases/accounting/month-end-total.png'
-import simplifiedTax from '../assets/cases/accounting/simplified-tax-group.webp'
-import taxContributions from '../assets/cases/accounting/tax-contributions-group.webp'
-import flowMap from '../assets/cases/accounting/user-flow-map.png'
+import chatDeadline from '../assets/cases/accounting/chat-deadline-preview.webp'
+import homepagePrototype from '../assets/cases/accounting/homepage-prototype-preview.webp'
+import categoryPrototype from '../assets/cases/accounting/tested-grid-preview.webp'
+import monthEndTotal from '../assets/cases/accounting/month-end-total-preview.webp'
+import simplifiedTax from '../assets/cases/accounting/simplified-tax-group-preview.webp'
+import taxContributions from '../assets/cases/accounting/tax-contributions-group-preview.webp'
+import flowMap from '../assets/cases/accounting/user-flow-map-preview.webp'
 
 export function OutsourceStory() {
   return <>
