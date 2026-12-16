@@ -215,7 +215,7 @@ export function App({ cream = false }: { cream?: boolean }) {
       <ProjectGallery />
       <footer className="social-footer">
       <nav className="social-links" aria-label="Social links">
-        <span>CV</span>
+        <a href={`${import.meta.env.BASE_URL}eliza-burenok-cv.pdf`} target="_blank" rel="noopener noreferrer">CV</a>
         <HoverLink effect={getLinkEffect()} href="https://www.linkedin.com/in/eliza-burenok/" target="_blank" rel="noopener noreferrer" label="LinkedIn" />
         <HoverLink effect={getLinkEffect()} href="https://t.me/elizaburenok" target="_blank" rel="noopener noreferrer" label="Telegram" />
         <HoverLink effect={getLinkEffect()} className="email-button" href="mailto:burenok.eliza@gmail.com" label="Email me" />
