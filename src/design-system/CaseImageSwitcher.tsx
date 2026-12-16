@@ -4,16 +4,20 @@ export interface CaseImage {
   image: string
   alt: string
   label: string
+  caption?: string
 }
 
-export function CaseImageSwitcher({ title, images }: { title: string; images: CaseImage[] }) {
+export function CaseImageSwitcher({ title, images, aspectRatio }: { title: string; images: CaseImage[]; aspectRatio?: number }) {
   const [selected, setSelected] = useState(0)
   const imageId = useId()
   const current = images[selected]
 
   return <div className="case-image-switcher">
-    <figure className="case-image-stage" id={imageId}>
-      <img src={current.image} alt={current.alt} loading="lazy" decoding="async" />
+    <figure className="case-image-figure">
+      <div className="case-image-stage" id={imageId} style={aspectRatio ? { aspectRatio } : undefined}>
+        <img src={current.image} alt={current.alt} loading="lazy" decoding="async" />
+      </div>
+      {current.caption && <figcaption className="case-image-caption">{current.caption}</figcaption>}
     </figure>
     <nav className="story-gallery-controls" aria-label={`${title} images`}>
       {images.map((image, index) => <button key={image.label} type="button"
