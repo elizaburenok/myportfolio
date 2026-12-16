@@ -142,7 +142,7 @@ export const showcaseProjects: Project[] = [
   },
   { id: 'invite-1', coverRegion: [.36, .36, .28, .23], title: 'Invite · Exploration', image: cover('invite-1'), edge: '#97a7ae' },
   {
-    prototypeUrl: './prototypes/accounting-risks/index.html',
+    prototypeUrl: './prototypes/accounting-risks/index.html#/risks',
     id: 'risks', coverRegion: [.075, .155, .85, .53], title: "Clients' risks", image: pulseScreen, cardImage: clientsRisksCover, texture: pulseScreen, edge: '#fff',
     animatedPreview: pulseSphereLoop,
     overview: {

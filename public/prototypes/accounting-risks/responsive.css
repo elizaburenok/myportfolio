@@ -1,0 +1,119 @@
+/* Portfolio layout for the vendored Pulse prototype. */
+.home-main-col, .right-col, .acc-col, .risks-content, .dest-main { min-width: 0; }
+
+@media (max-width: 1279px) {
+  .home-sidebar { display: none; }
+  .home-page__content { padding: 24px 24px 112px; gap: 24px; }
+  .home-main-col { width: 100%; }
+  .home-accounts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-tabs, .home-filters__line, .home-accounts-total { flex-wrap: wrap; }
+  .home-search__input { min-width: 0; }
+  .home-account-card, .home-history-card { min-width: 0; }
+  .home-account-card__amount { overflow-wrap: anywhere; }
+  .acc-nav { position: static; width: auto; min-height: 0; padding: 24px; gap: 16px; }
+  .acc-nav__menu { display: none; }
+  .acc-main { margin-left: 0; padding: 0 4px 112px; }
+  .acc-col { width: min(720px, 100%); flex-shrink: 1; }
+  .acc-right { display: none; }
+  .risks-page, .runway-page { padding-bottom: 112px; }
+}
+
+@media (max-width: 1100px) {
+  .app-header__user-name { display: none; }
+  .app-header__right, .app-header__actions { gap: 16px; }
+}
+
+@media (max-width: 900px) {
+  .home-page__content { flex-direction: column; }
+  .right-col { width: 100%; order: -1; }
+  .risks-page, .runway-page { padding: 80px 24px 112px; }
+  .risks-back, .runway-back { top: 24px; left: 24px; }
+  .risks-header { padding: 0 0 24px; }
+  .risks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .risk-card { min-width: 0; height: auto; min-height: 128px; gap: 16px; }
+  .dest-page { padding: 24px 24px 180px; }
+  .dest-back { position: static; margin-bottom: 20px; }
+  .dest-rail { position: static; width: auto; margin-bottom: 24px; }
+  .dest-main { width: 100%; }
+  .dest-footer { bottom: 80px; width: min(560px, calc(100% - 32px)); }
+  .dest-btn { min-width: 0; flex: 1; }
+}
+
+@media (max-width: 700px) {
+  .app-header { height: auto; min-height: 74px; padding: 12px 16px; flex-wrap: wrap; gap: 10px 12px; }
+  .app-header__nav { order: 3; flex: 0 0 100%; min-width: 0; }
+  .app-header__nav-link { justify-content: center; flex: 1; min-height: 40px; padding: 8px; font-size: 15px; }
+  .app-header__right, .app-header__actions { gap: 8px; }
+  .app-header__icon-btn { width: 40px; height: 40px; }
+  .app-header__icon-btn[aria-label='Offers'], .app-header__icon-btn[aria-label='Sign out'] { display: none; }
+  .app-header__user > svg { display: none; }
+  .home-page__content { padding-inline: 16px; gap: 24px; }
+  .right-col { gap: 12px; }
+  .home-tabs { gap: 12px; }
+  .home-tab { font-size: 20px; line-height: 26px; }
+  .home-account-card { padding: 16px; gap: 12px; }
+  .home-account-card__amount { font-size: 22px; line-height: 28px; }
+  .home-pill { white-space: normal; text-align: left; }
+  .home-accounts-total__add { margin-left: 0; }
+  .home-chip--search { flex-basis: 100%; }
+  .home-transaction { flex-wrap: wrap; gap: 12px; }
+  .home-transaction__left { width: auto; flex-basis: 100%; }
+  .home-transaction__ref { overflow-wrap: anywhere; }
+  .risks-page, .runway-page { padding-inline: 16px; }
+  .risks-back, .runway-back { left: 16px; }
+  .risks-header__title { font-size: 28px; line-height: 34px; }
+  .acc-nav { padding-inline: 16px; }
+  .acc-col { padding-inline: 12px; gap: 24px; }
+  .acc-actions { flex-wrap: wrap; }
+  .drawer { width: 100%; max-width: 100%; }
+  .drawer__header { padding-inline: 48px; }
+  .flow-result__body { padding: 32px 24px 24px; gap: 24px; }
+  .flow-result__title { font-size: 28px; line-height: 34px; }
+  .dest-page { padding-inline: 16px; }
+  .dest-footer { flex-wrap: wrap; }
+  .dest-btn { min-height: 48px; height: auto; padding: 12px; }
+  .dest-toast, .risks-toast { max-width: calc(100% - 32px); overflow-wrap: anywhere; }
+  .runway-demo { flex-wrap: wrap; justify-content: center; }
+}
+
+@media (max-width: 600px) {
+  .home-accounts, .home-alerts, .risks-grid, .runway-signals { grid-template-columns: minmax(0, 1fr); }
+  .home-account-card__amount { overflow-wrap: normal; }
+  .pulse-widget, .runway-widget { padding: 16px; }
+  .pulse-widget__title, .runway-widget__title, .risk-biz__title { font-size: 18px; line-height: 24px; }
+  .home-history-card { padding: 16px; }
+}
+
+/* Figma Adaptive / 40001506:53893: Pulse has its own compact navigation. */
+@media (max-width: 1023px) {
+  body:has(.risks-page) .app-header { display: none; }
+  .risks-page { min-height: 100dvh; padding: 96px 20px 32px; }
+  .risks-back { top: 10px; left: 10px; width: 44px; height: 44px; border-radius: 0; background: transparent url('./assets/mobile/arrow-left.svg') center no-repeat; }
+  .risks-back > svg { display: none; }
+  .risks-header { gap: 16px; padding: 0 0 32px; }
+  /* The exported desktop avatar has an inline display declaration. */
+  .risks-header > img { display: none !important; }
+  .risks-header::before {
+    content: ''; display: block; width: 56px; height: 56px; flex-shrink: 0;
+    background: #5cad9a url('./assets/mobile/face.svg') center no-repeat;
+    mask: url('./assets/mobile/face-mask.svg') center / 56px 56px no-repeat;
+  }
+  .risks-header__title { font-size: 30px; line-height: 36px; }
+  .risks-header__subtitle { max-width: 520px; color: var(--color-primitive-primary, #191919); font-size: 14px; line-height: 18px; letter-spacing: .14px; }
+  .risks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .risk-card { height: 128px; min-height: 128px; min-width: 0; padding: 16px; gap: 0; border-radius: 18px; }
+  /* The mobile design shows taxes, reporting, operations, and income limit. */
+  .risk-card:nth-child(1) { order: 1; }
+  .risk-card:nth-child(2) { order: 0; }
+  .risk-card:nth-child(3) { order: 2; }
+  .risk-card:nth-child(4) { order: 3; }
+  .risk-card:nth-child(5) { display: none; }
+  .risk-card__label { color: #676767; letter-spacing: .12px; }
+  .risk-card__title { font-size: 16px; line-height: 20px; letter-spacing: .16px; }
+  .risk-card__subtitle { letter-spacing: .14px; }
+  .risks-page-action { margin-top: 32px; }
+  .risks-page-action__icon { background: url('./assets/mobile/heart-pulse.svg') center no-repeat; }
+  .risks-page-action__icon > svg { display: none; }
+  .risks-page-action__title { font-size: 18px; font-weight: 400; line-height: 22px; }
+  .risks-page-action__desc { letter-spacing: .14px; }
+}
