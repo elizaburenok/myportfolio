@@ -26,8 +26,8 @@ import risksStateAttention from '../assets/cases/risks/state-attention.webp'
 import risksStateRisk from '../assets/cases/risks/state-risk.webp'
 import risksDesignApproaches from '../assets/cases/risks/design-approaches.webp'
 import type { CaseImage } from '../design-system/CaseImageSwitcher'
-import hypothesisScreen from '../assets/cases/hypothesis-details-full.jpg'
-import hypothesisActiveSession from '../assets/cases/hypothesis-active-session.jpg'
+import hypothesisHome from '../assets/cases/hypothesis/home.webp'
+import hypothesisProjectDetails from '../assets/cases/hypothesis/project-details.webp'
 import hypothesisCover from '../assets/covers/hypothesis-testing-cover.webp'
 import conceptCarPhoto from '../assets/covers/concept-car-photo.webp'
 import outsourceCard from '../assets/covers/outsource-card.webp'
@@ -72,7 +72,7 @@ const cover = (name: string) => images[`../assets/projects/${name}.svg`]
 export const showcaseProjects: Project[] = [
   { id: 'intro', coverRegion: [.18, .16, .63, .53], title: 'Selected work', image: selectedWorkCover, texture: conceptCarPhoto, edge: '#a19a91' },
   {
-    id: 'hypothesis-testing', coverRegion: [.30, .08, .26, .45], title: 'Prototype Hypothesis Testing', image: hypothesisScreen, cardImage: hypothesisCover, texture: hypothesisScreen, edge: '#c4bbb5',
+    id: 'hypothesis-testing', coverRegion: [.30, .08, .26, .45], title: 'Prototype Hypothesis Testing', image: hypothesisHome, cardImage: hypothesisCover, texture: hypothesisHome, edge: '#c4bbb5',
     prototypeUrl: 'https://elizaburenok.github.io/hypothesis-testing-demo/',
     prototypeLabel: 'Try moderator prototype',
     overview: {
@@ -83,7 +83,12 @@ export const showcaseProjects: Project[] = [
     sections: [
       { title: 'From a prototype to a research session', body: 'I built a workspace around the questions a researcher wants to test. Each project brings together a prototype link, a participant task, and a set of hypotheses. Researchers can organize projects into folders and return to the sessions and evidence collected for each one.' },
       { title: 'A concrete question to test', body: 'The accounting pilot asked where an owner would first go to request a document from their accountant. Would they choose the Create task button, open the chat, or use another route? The participant received a task to complete, while the moderator kept the hypothesis and observations alongside the session.' },
-      { title: 'Supporting the moderator during the task', body: 'The moderator starts a named session, shares its prototype link, and records observations against the relevant hypothesis and action. The integrated accounting prototype records marked actions and screen states automatically. Other prototype links support manual action logging. A preview of the starting screen helps the moderator stay oriented, and connection status shows when the integrated prototype is ready to record.', image: hypothesisActiveSession, imageAlt: 'Moderator workspace with the participant task, hypotheses, a prototype preview, connection status, and observation notes' },
+      {
+        title: 'Supporting the moderator during the task',
+        body: 'The moderator starts a named session, shares its prototype link, and records observations against the relevant hypothesis and action. The integrated accounting prototype records marked actions and screen states automatically. Other prototype links support manual action logging. A preview of the starting screen helps the moderator stay oriented, and connection status shows when the integrated prototype is ready to record.',
+        image: hypothesisProjectDetails,
+        imageAlt: 'A Date Invitation research project with the participant task and a results matrix comparing hypotheses across sessions',
+      },
       { title: 'Keeping conclusions connected to evidence', body: 'After the task, the researcher reviews the participant’s path, adds notes and screenshots to actions or hypotheses, and assesses each hypothesis. Participant background is stored separately from action notes. The project view brings session results together so researchers can compare observations across participants and revisit the evidence behind a conclusion.' },
       { title: 'A working local pilot', body: 'The implemented flow covers project setup, session launch, observations, hypothesis assessment, and review. Results persist between server restarts, and a project export includes sessions, actions, notes, and screenshots in JSON. The pilot runs locally, with automatic action recording available for the integrated accounting prototype. It provides a practical foundation for testing the research workflow and refining it through use.' },
     ],
