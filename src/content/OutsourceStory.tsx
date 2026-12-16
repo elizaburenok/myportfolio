@@ -5,6 +5,7 @@ import monthEndTotal from '../assets/cases/accounting/month-end-total-preview.we
 import simplifiedTax from '../assets/cases/accounting/simplified-tax-group-preview.webp'
 import taxContributions from '../assets/cases/accounting/tax-contributions-group-preview.webp'
 import flowMap from '../assets/cases/accounting/user-flow-map-preview.webp'
+import { CaseImageSwitcher } from '../design-system/CaseImageSwitcher'
 
 export function OutsourceStory() {
   return <>
@@ -26,16 +27,10 @@ export function OutsourceStory() {
       <h2>Finding the owner’s next decision</h2>
       <p>I grouped support requests by what owners wanted to achieve, traced tax calculations through to the payment task, and reviewed comparable services. Two needs kept appearing—checking that everything was up to date and understanding what required the owner’s attention.</p>
       <p>My hypothesis was that bringing prepared payments together would help owners review their accountant’s work in one visit. I explored payment statuses, a single payment list, and category cards, then tested two homepage prototypes to see where owners looked first.</p>
-      <div className="accounting-story-comparison">
-        <figure className="accounting-story-image">
-          <img src={homepagePrototype} loading="lazy" width="4080" height="2292" alt="Payment-list prototype with amounts, due dates, and a monthly total beside the list." />
-          <figcaption>A payment list made amounts and deadlines easy to scan.</figcaption>
-        </figure>
-        <figure className="accounting-story-image">
-          <img src={categoryPrototype} loading="lazy" width="4080" height="2292" alt="Category-card prototype with employee payments, VAT, reporting, and tax, highlighting overdue employee payments." />
-          <figcaption>Category cards drew attention to warnings but needed more explanation.</figcaption>
-        </figure>
-      </div>
+      <CaseImageSwitcher title="Homepage approaches" aspectRatio={16 / 9} images={[
+        { image: homepagePrototype, label: 'Payment list', alt: 'Payment-list prototype with amounts, due dates, and a monthly total beside the list.', caption: 'A payment list made amounts and deadlines easy to scan.' },
+        { image: categoryPrototype, label: 'Category cards', alt: 'Category-card prototype with employee payments, VAT, reporting, and tax, highlighting overdue employee payments.', caption: 'Category cards drew attention to warnings but needed more explanation.' },
+      ]} />
     </section>
     <section className="story-section">
       <h2>What usability testing changed</h2>
@@ -53,16 +48,10 @@ export function OutsourceStory() {
     <section className="story-section">
       <h2>One architecture for different tax obligations</h2>
       <p>I mapped the tax types for limited companies and sole proprietors, grouping payments into simplified tax, VAT, and employee obligations. The homepage showed amounts, deadlines, and payment status. Opening a group revealed individual bills, including overdue items alongside payments due later.</p>
-      <div className="accounting-story-comparison">
-        <figure className="accounting-story-image">
-          <img src={simplifiedTax} loading="lazy" width="3840" height="2160" alt="Simplified-tax drawer showing two quarterly bills totalling ₽61,000 and a Pay all button." />
-          <figcaption>Owners could review both quarterly bills before paying the group.</figcaption>
-        </figure>
-        <figure className="accounting-story-image">
-          <img src={taxContributions} loading="lazy" width="2880" height="1620" alt="Tax and contribution group distinguishing overdue property and vehicle taxes from a contribution due later." />
-          <figcaption>Group warnings led to the specific bills that needed attention.</figcaption>
-        </figure>
-      </div>
+      <CaseImageSwitcher title="Tax payment groups" aspectRatio={16 / 9} images={[
+        { image: simplifiedTax, label: 'Simplified tax', alt: 'Simplified-tax drawer showing two quarterly bills totalling ₽61,000 and a Pay all button.', caption: 'Owners could review both quarterly bills before paying the group.' },
+        { image: taxContributions, label: 'Taxes and contributions', alt: 'Tax and contribution group distinguishing overdue property and vehicle taxes from a contribution due later.', caption: 'Group warnings led to the specific bills that needed attention.' },
+      ]} />
     </section>
     <section className="story-section">
       <h2>Taking the flow through development</h2>
