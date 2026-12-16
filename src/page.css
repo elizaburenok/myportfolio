@@ -544,6 +544,11 @@ html[data-portfolio-style='cream'] .case-page-header { background: rgb(248 246 2
 .case-page .story-section p + p { margin-top: 16px; }
 .story-section-image { margin: 24px 0 0; }
 .story-section-image img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.case-image-switcher { margin-top: 24px; }
+.case-page .story-section .case-image-switcher + p { margin-top: 24px; }
+.case-image-switcher .story-gallery-page:focus-visible { outline: 2px solid #78a8ff; outline-offset: 3px; }
+.case-image-stage { aspect-ratio: 8 / 5; margin: 0; overflow: hidden; border: 1px solid #ffffff20; border-radius: 12px; background: #fff; }
+.case-image-stage img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: top; }
 .accounting-story-image { margin: 24px 0 0; min-width: 0; }
 .accounting-story-image img { display: block; width: 100%; height: auto; border-radius: 12px; }
 .accounting-story-image figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: #a5b1c6; }

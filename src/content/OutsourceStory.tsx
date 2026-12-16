@@ -43,7 +43,7 @@ export function OutsourceStory() {
       <ul>
         <li>Owners used the total to decide how much money to leave in their account. I placed it beside the payments and labelled what it covered and when it was needed.</li>
         <li>Owners wanted to settle several bills together. I put “Pay all” inside the group, where they could review exactly which bills it would pay.</li>
-        <li>A shortcut sent single-bill groups straight to payment while other groups opened a drawer. I made every row open its group first so the same interaction had a consistent outcome.</li>
+        <li>Participants were unsure what the Tasks section was for. They told us they left it to their accountant to keep track of the work, so we removed the Tasks section and the “Create task” button from the first version.</li>
       </ul>
       <figure className="accounting-story-image">
         <img src={monthEndTotal} loading="lazy" width="3840" height="2160" alt="The tested accounting homepage with a total of ₽136,250 to set aside by month-end for taxes and contributions." />
