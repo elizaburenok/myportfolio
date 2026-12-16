@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Project } from '../content/showcase'
 import { useReducedMotion } from './useReducedMotion'
+import { CaseImageSwitcher } from './CaseImageSwitcher'
 
 export function ProjectPage({ project, cream }: { project: Project; cream: boolean }) {
   const [imageIndex, setImageIndex] = useState(0)
@@ -103,8 +104,11 @@ export function ProjectPage({ project, cream }: { project: Project; cream: boole
       </nav>}
       {project.Story && <project.Story />}
       {project.sections?.map(section => <section className="story-section" key={section.title}>
-        <h2>{section.title}</h2><p>{section.body}</p>
+        <h2>{section.title}</h2>
+        {section.views && section.viewsBeforeBody && <CaseImageSwitcher title={section.title} images={section.views} />}
+        {(Array.isArray(section.body) ? section.body : [section.body]).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
         {section.image && <figure className="story-section-image"><img src={section.image} alt={section.imageAlt ?? ''} loading="lazy" /></figure>}
+        {section.views && !section.viewsBeforeBody && <CaseImageSwitcher title={section.title} images={section.views} />}
       </section>)}
     </article>
   </main>

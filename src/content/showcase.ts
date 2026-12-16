@@ -17,9 +17,15 @@ import inviteIntro from '../assets/cases/date-invite-intro.webp'
 import inviteCards from '../assets/cases/date-invite-cards.webp'
 import pulseDashboard from '../assets/cases/pulse-dashboard.jpg'
 import clientsRisksCover from '../assets/covers/clients-risks-cover.webp'
-import pulseDetail from '../assets/cases/pulse-sphere-detail.webp'
 import pulseScreen from '../assets/covers/pulse-risks-en.jpg'
 import pulseSphereLoop from '../assets/cases/pulse-sphere-loop.webp'
+import risksEntryBank from '../assets/cases/risks/entry-bank.webp'
+import risksEntryAccounting from '../assets/cases/risks/entry-accounting.webp'
+import risksStateClear from '../assets/cases/risks/state-clear.webp'
+import risksStateAttention from '../assets/cases/risks/state-attention.webp'
+import risksStateRisk from '../assets/cases/risks/state-risk.webp'
+import risksDesignApproaches from '../assets/cases/risks/design-approaches.webp'
+import type { CaseImage } from '../design-system/CaseImageSwitcher'
 import hypothesisScreen from '../assets/cases/hypothesis-details-full.jpg'
 import hypothesisActiveSession from '../assets/cases/hypothesis-active-session.jpg'
 import hypothesisCover from '../assets/covers/hypothesis-testing-cover.webp'
@@ -55,7 +61,7 @@ export interface Project {
   prototypeUrl?: string
   prototypeLabel?: string
   Story?: import('react').ComponentType
-  sections?: { title: string; body: string; image?: string; imageAlt?: string }[]
+  sections?: { title: string; body: string | string[]; image?: string; imageAlt?: string; views?: CaseImage[]; viewsBeforeBody?: boolean }[]
   gallery?: { image: string; alt: string }[]
 }
 
@@ -136,22 +142,41 @@ export const showcaseProjects: Project[] = [
     animatedPreview: pulseSphereLoop,
     overview: {
       feature: 'A dashboard of accounting checks, risks, and next steps.',
-      goal: 'Help owners spot issues before deadlines.',
+      goal: 'Help owners spot issues before deadlines and reduce support requests.',
       result: '43% page-click rate across 9,619 sessions in early use.',
     },
-    gallery: [
-      { image: pulseScreen, alt: 'Early concept with an animated green sphere, accounting categories below, and upcoming payments on the right' },
-      { image: pulseDetail, alt: 'Detail of the concept’s green sphere and its “Everything is in order” status' },
-    ],
     sections: [
-      { title: 'The question behind the task list', body: 'Tochka’s online accounting service already told owners when to pay or file. The product team estimated that 60–70% of clients completed tasks on time. That told us when people acted. It left a different question open: could an owner look at their accounts and tell whether anything had been missed?' },
-      { title: 'My role', body: 'I gathered and researched the risks for the first version, designed the future product architecture, and worked through the system integrations needed to display each risk correctly. I built the interactive testing prototype and prepared the designs for development.' },
-      { title: 'Deciding what Pulse could check', body: 'I researched the risks for the first version and mapped each one to the information the service could use. A filing had a due date and a submission status. Income was harder: a missing statement from another bank or a disconnected marketplace could leave money out of the calculation. I designed the path from each signal to an explanation and, where possible, a way to resolve it.' },
-      { title: 'Two ways to show accounting health', body: 'In my early concept, an animated green sphere on a black screen gave the owner an immediate answer: everything was in order. Upcoming payments sat alongside it. In the white prototype, I paired an expressive face with individual checks. An owner could see exactly why Pulse was asking for attention, even when everything else looked fine.' },
-      { title: 'What we tested', body: 'The prototype tested whether owners understood which checks had been completed and could connect a status to their next action. We explored a short list of priority tasks, a remaining-task count after completion, and accounting status outside the accounting section. We also tested how much detail owners wanted, including those who preferred to pay several bills together. I built scenarios for a healthy account, a warning, and an overdue obligation to make these questions concrete.' },
-      { title: 'Making the status trustworthy', body: 'I worked through the rules behind each check. Payments needed to distinguish an approaching deadline, an overdue amount, and an unsuccessful submission. Reporting depended on deadlines and completion. Income and marketplace checks depended on the available transaction data and connections. The architecture linked each status to its source and a relevant action, including support when the owner could not resolve an issue alone.' },
-      { title: 'From a warning to the next step', body: 'I designed the dashboard architecture around urgency. An overdue filing rose above routine checks. One outstanding task opened directly. Several payments opened a list with their deadlines. A blocked marketplace connection led to support. For development, I prepared the screen designs and specified how the category order and overall status should change as tasks were resolved.' },
-      { title: 'Early results in use', body: 'Pulse reached real users. From 1 November to 7 December 2026, its main page recorded 9,619 sessions and a 43% page-click rate. These early figures gave us a first measure of engagement with the released service and a starting point for evaluating how owners used the risk overview.' },
+      { title: 'The question behind the task list', body: 'Tochka’s online accounting service already told owners when to pay or file. The product team estimated that 60–70% of clients completed tasks on time, yet support kept receiving the same question: “Is my accounting in order?” Completing tasks did not give owners a clear picture of their accounting health. We wanted them to see whether anything had been missed without having to ask support.' },
+      { title: 'My role and risk prioritization', body: 'I brought together the risk information available from different services and systems, then prioritized checks for the first version by technical feasibility and integration speed. I mapped each risk to its data source and worked through the integrations needed to display it correctly. Filing checks could use deadlines and submission status. Income checks also depended on statements from other banks and marketplace connections. I designed the product architecture and the path from each signal to an explanation and action, built the interactive testing prototype, and prepared the designs for development.' },
+      {
+        title: 'Exploring different design approaches',
+        body: 'I explored several ways to communicate accounting health, from expressive faces with individual checks to an animated sphere. The sphere concept paired an overall status with detailed checks and a payment timeline. We agreed to implement the animated sphere in a later iteration.',
+        image: risksDesignApproaches,
+        imageAlt: 'Alternative accounting health concept with yellow and green spheres, individual checks, and a payment timeline',
+      },
+      {
+        title: 'Entry points',
+        body: 'I explored two entry points: a widget on the bank homepage and a status above tasks in the accounting overview. Testing showed that accounting health conflicted with the existing accounting tasks. We planned a future iteration to reshape accounting tasks and clarify how they work together with the health overview.',
+        views: [
+          { label: 'Bank homepage', image: risksEntryBank, alt: 'Bank homepage with an Accounting health widget in the right sidebar' },
+          { label: 'Accounting overview', image: risksEntryAccounting, alt: 'Online accounting overview with accounting health above tasks and government correspondence' },
+        ],
+      },
+      { title: 'What we tested', body: 'We tested the prototype with 12 respondents to understand whether owners knew which checks had been completed and could connect a status to their next action. We explored a short list of priority tasks, a remaining-task count after completion, and accounting status outside the accounting section. We also tested how much detail owners wanted, including those who preferred to pay several bills together. I built scenarios for a healthy account, a warning, and an overdue obligation to make these questions concrete.' },
+      {
+        title: 'Final result',
+        viewsBeforeBody: true,
+        body: [
+          'The dashboard’s overall message reflects urgency, while each check keeps its own status. I defined the rules behind those checks: payments distinguish approaching deadlines, overdue amounts, and failed submissions. Reporting depends on deadlines and completion. Income and marketplace checks depend on available transaction data and connections. Each status links to its source and a relevant action. A side panel explains issues in more detail, with a route to support when the owner cannot resolve them alone.',
+          'Pulse reached real users. From 1 November to 7 December 2026, its main page recorded 9,619 sessions and a 43% page-click rate. These early figures gave us a first measure of engagement with the released service and a starting point for evaluating how owners used the risk overview.',
+          'We plan further iterations of Pulse, adding new risk checks to address users’ requests and cover more of their accounting needs.',
+        ],
+        views: [
+          { label: 'All on track', image: risksStateClear, alt: 'Accounting health in a green All on track state with individual checks below' },
+          { label: 'Needs attention', image: risksStateAttention, alt: 'Yellow Needs attention state with an income warning and a tax regime explanation in a side panel' },
+          { label: 'High risk', image: risksStateRisk, alt: 'Red High risk state with an overdue tax payment highlighted among the checks' },
+        ],
+      },
     ],
   },
   { id: 'invite-2', coverRegion: [.38, .05, .24, .60], title: 'Invite · Details', image: cover('invite-2'), texture: inviteDetailsTexture, edge: '#9ca7a2' },
