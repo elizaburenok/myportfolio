@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react'
 import type { Project } from '../content/showcase'
 import { useReducedMotion } from './useReducedMotion'
 import { CaseImageSwitcher } from './CaseImageSwitcher'
+import { useBackdropContrast } from './useBackdropContrast'
 
 export function ProjectPage({ project, cream }: { project: Project; cream: boolean }) {
   const [imageIndex, setImageIndex] = useState(0)
   const [animationReady, setAnimationReady] = useState(false)
   const reduced = useReducedMotion()
+  const prototypeRef = useBackdropContrast<HTMLAnchorElement>()
   const images = [{ image: project.image, alt: `${project.title} — project preview` }, ...(project.gallery ?? [])]
   const overview = [
     ['Project', project.overview?.feature ?? project.description],
@@ -112,6 +114,6 @@ export function ProjectPage({ project, cream }: { project: Project; cream: boole
       </section>)}
     </article>
   </main>
-    {project.prototypeUrl && <a className="social-links story-prototype case-page-prototype" href={project.prototypeUrl} target="_blank" rel="noopener noreferrer">{project.prototypeLabel ?? 'View full prototype'}</a>}
+    {project.prototypeUrl && <a ref={prototypeRef} className="social-links story-prototype case-page-prototype" href={project.prototypeUrl} target="_blank" rel="noopener noreferrer">{project.prototypeLabel ?? 'View full prototype'}</a>}
   </>
 }
