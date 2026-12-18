@@ -559,9 +559,11 @@ html[data-portfolio-style='cream'] .case-page-header { background: rgb(248 246 2
 .case-page-title-row {
   --side-width: 44px;
   display: grid;
-  grid-template-columns: var(--side-width) minmax(0, 1fr) var(--side-width);
+  --title-gap: 16px;
+  grid-template-columns: var(--side-width) minmax(0, 1fr);
   align-items: center;
-  gap: 16px;
+  column-gap: var(--title-gap);
+  padding-inline-end: var(--title-gap);
 }
 .case-page-title-row h1 { grid-column: 2; text-align: center; }
 .case-page-title-row .case-back-icon { position: static; grid-column: 1; width: var(--side-width); }
