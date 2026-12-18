@@ -114,6 +114,6 @@ export function ProjectPage({ project, cream }: { project: Project; cream: boole
       </section>)}
     </article>
   </main>
-    {project.prototypeUrl && <a ref={prototypeRef} className="social-links story-prototype case-page-prototype" href={project.prototypeUrl} target="_blank" rel="noopener noreferrer">{project.prototypeLabel ?? 'View full prototype'}</a>}
+    {project.prototypeUrl && !project.hideCasePagePrototype && <a ref={prototypeRef} className="social-links story-prototype case-page-prototype" href={project.prototypeUrl} target="_blank" rel="noopener noreferrer">{project.prototypeLabel ?? 'View full prototype'}</a>}
   </>
 }
