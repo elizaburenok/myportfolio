@@ -213,7 +213,7 @@ export function App({ cream = false }: { cream?: boolean }) {
       <header className="intro">
         <h1>Hi, I'm Eliza Burenok.</h1>
         <div className="intro-copy">
-          <p>I’m a senior product designer with six years of experience,<br />and I lead an AI team in the design community.<br /><span className="intro-company-phrase">At<CompanyLink category={categories[0]} /></span>, I built an online accounting product.</p>
+          <p>I’m a senior product designer with six years of experience,<br className="intro-desktop-break" />{' '}and I lead an AI team in the design community.<br /><span className="intro-company-phrase">At<CompanyLink category={categories[0]} /></span>, I built an online accounting product.</p>
           <p>Previously, I designed a product for launching promotions and curated collections <span className="intro-company-phrase">at<CompanyLink category={categories[2]} /></span> and the lab tests storefront <span className="intro-company-phrase">at<CompanyLink category={categories[1]} /></span>.</p>
         </div>
       </header>

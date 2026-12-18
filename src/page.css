@@ -418,6 +418,7 @@ button.story-gallery-page:hover { background: #ffffff12; color: #e0e5ef; }
   .intro h1 { width: 100%; }
   .intro-copy { width: calc(100% - 40px); margin-left: 0; }
   .intro-copy { font-size: 18px; }
+  .intro-desktop-break { display: none; }
   .work-gallery:has([data-layout=strip]) { --intro-text-width: var(--intro-outer-width); margin-top: 40px; }
   .work-gallery .work-description { display: none; }
   .work-gallery .work-card:is(:hover, :focus-within) .work-image { filter: blur(var(--work-image-blur, 0px)); opacity: 1; }
