@@ -4,7 +4,6 @@ export interface CaseImage {
   image: string
   alt: string
   label: string
-  caption?: string
 }
 
 export function CaseImageSwitcher({ title, images, aspectRatio }: { title: string; images: CaseImage[]; aspectRatio?: number }) {
@@ -48,7 +47,6 @@ export function CaseImageSwitcher({ title, images, aspectRatio }: { title: strin
         <div className="case-image-stage" style={aspectRatio ? { aspectRatio } : undefined}>
           <img src={image.image} alt={image.alt} loading="lazy" decoding="async" draggable={false} />
         </div>
-        {image.caption && <figcaption className="case-image-caption">{image.caption}</figcaption>}
       </figure>)}
     </div>
     <nav className="story-gallery-controls" aria-label={`${title} images`}>
