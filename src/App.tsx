@@ -6,6 +6,7 @@ import { LegacyProjectCarousel } from './design-system/LegacyProjectCarousel'
 import { ProjectDialog } from './design-system/ProjectDialog'
 import { ParticleBackground, type ParticleVariant } from './design-system/ParticleBackground'
 import { useReducedMotion } from './design-system/useReducedMotion'
+import { useBackdropContrast } from './design-system/useBackdropContrast'
 import { HoverLink, getLinkEffect, LinkEffectPreview } from './design-system/HoverLink'
 
 const effects = [
@@ -45,7 +46,7 @@ const featuredProjects = [
   { id: 'accounting', title: 'Personal online accounting', summary: 'A shared workspace where business owners track payments and deadlines with their personal accountant.' },
   { id: 'risks', title: "Clients' risks", summary: 'A dashboard helping entrepreneurs spot accounting risks and keep track of upcoming payments.' },
   { id: 'interface-1', title: 'Money savings', summary: 'Business owners can set money aside for taxes while reviewing upcoming tasks or finishing a payment.' },
-  { id: 'hypothesis-testing', title: 'Hypothesis Testing', summary: 'A workspace to define hypotheses, run moderated prototype sessions, and review findings with notes and screenshots.' },
+  { id: 'hypothesis-testing', title: 'Hypothesis Testing', note: 'Side project', summary: 'A workspace to define hypotheses, run moderated prototype sessions, and review findings with notes and screenshots.' },
 ].map(card => ({ ...card, project: showcaseProjects.find(project => project.id === card.id)! }))
 
 function ProjectGallery() {
@@ -116,19 +117,22 @@ function ProjectGallery() {
 
   return <section className="work-gallery" aria-label="Projects">
     <div ref={rowRef} className="work-cards" data-layout="strip">
-      {featuredProjects.map(({ id, title, summary, project }, index) => <article key={id} className="work-card" data-project={id} data-status={project.status}>
+      {featuredProjects.map(({ id, title, note, summary, project }, index) => <article key={id} className="work-card" data-project={id} data-status={project.status}>
         <div className="work-media">
           <img className="work-image" src={project.cardImage ?? project.image} alt={project.overview?.feature}
             loading={index === 0 ? 'eager' : 'lazy'} decoding="async" fetchPriority={index === 0 ? 'high' : 'auto'} />
           {project.status === 'in-progress' && <span className="work-status" id={`work-status-${id}`}>In progress</span>}
           <div className="work-description">
-            <h3>{title}</h3>
+            <div className="work-card-heading">
+              <h3>{title}</h3>
+              {note && <span className="work-pet-note" id={`work-note-${id}`}>{note}</span>}
+            </div>
             <p id={`work-summary-${id}`}>{summary}</p>
           </div>
         </div>
         <a className="work-card-open" href={`?case=${id}${document.documentElement.dataset.portfolioStyle === 'cream' ? '&style=cream' : ''}`}
           onClick={openProject}
-          aria-label={`View ${title} project details`} aria-describedby={`work-summary-${id}${project.status === 'in-progress' ? ` work-status-${id}` : ''}`} />
+          aria-label={`View ${title} project details`} aria-describedby={`work-summary-${id}${note ? ` work-note-${id}` : ''}${project.status === 'in-progress' ? ` work-status-${id}` : ''}`} />
       </article>)}
     </div>
   </section>
@@ -140,6 +144,7 @@ function CompanyLink({ category }: { category: typeof categories[number] }) {
 }
 
 export function App({ cream = false }: { cream?: boolean }) {
+  const socialRef = useBackdropContrast<HTMLElement>()
   const [selected, setSelected] = useState<Project | null>(null)
   const [finish, setFinish] = useState(1)
   const [still, setStill] = useState(false)
@@ -208,13 +213,13 @@ export function App({ cream = false }: { cream?: boolean }) {
       <header className="intro">
         <h1>Hi, I'm Eliza Burenok.</h1>
         <div className="intro-copy">
-          <p>I’m a senior product designer with six years of experience, and I lead an AI team in the design community.<br /><span className="intro-company-phrase">At<CompanyLink category={categories[0]} /></span>, I built an online accounting product.</p>
+          <p>I’m a senior product designer with six years of experience,<br />and I lead an AI team in the design community.<br /><span className="intro-company-phrase">At<CompanyLink category={categories[0]} /></span>, I built an online accounting product.</p>
           <p>Previously, I designed a product for launching promotions and curated collections <span className="intro-company-phrase">at<CompanyLink category={categories[2]} /></span> and the lab tests storefront <span className="intro-company-phrase">at<CompanyLink category={categories[1]} /></span>.</p>
         </div>
       </header>
       <ProjectGallery />
       <footer className="social-footer">
-      <nav className="social-links" aria-label="Social links">
+      <nav ref={socialRef} className="social-links" aria-label="Social links">
         <a href={`${import.meta.env.BASE_URL}eliza-burenok-cv.pdf`} target="_blank" rel="noopener noreferrer">CV</a>
         <HoverLink effect={getLinkEffect()} href="https://www.linkedin.com/in/eliza-burenok/" target="_blank" rel="noopener noreferrer" label="LinkedIn" />
         <HoverLink effect={getLinkEffect()} href="https://t.me/elizaburenok" target="_blank" rel="noopener noreferrer" label="Telegram" />
