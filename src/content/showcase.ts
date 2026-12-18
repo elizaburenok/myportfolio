@@ -57,6 +57,7 @@ export interface Project {
   role?: string
   overview?: { feature: string; goal?: string; result?: string }
   prototypeUrl?: string
+  hideCasePagePrototype?: boolean
   prototypeLabel?: string
   Story?: import('react').ComponentType
   sections?: { title: string; body: string | string[]; image?: string; imageAlt?: string; views?: CaseImage[]; viewsBeforeBody?: boolean }[]
@@ -137,6 +138,7 @@ export const showcaseProjects: Project[] = [
   { id: 'invite-1', coverRegion: [.36, .36, .28, .23], title: 'Invite · Exploration', image: cover('invite-1'), edge: '#97a7ae' },
   {
     prototypeUrl: './prototypes/accounting-risks/index.html#/risks',
+    hideCasePagePrototype: true,
     id: 'risks', coverRegion: [.075, .155, .85, .53], title: "Clients' risks", image: pulseScreen, cardImage: clientsRisksCover, texture: pulseScreen, edge: '#fff',
     animatedPreview: pulseSphereLoop,
     overview: {
