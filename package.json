@@ -7,6 +7,7 @@
     "node": ">=22.12.0"
   },
   "scripts": {
+    "test:analytics": "node --experimental-strip-types --test tests/analytics.test.mjs",
     "prepare:images": "node scripts/prepare-covers.mjs && node scripts/prepare-textures.mjs && node scripts/prepare-case-images.mjs",
     "dev": "vite",
     "typecheck": "tsc --noEmit",
@@ -15,6 +16,7 @@
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",
+    "@vercel/analytics": "^2.0.1",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "three": "^0.187.0"

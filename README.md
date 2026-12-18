@@ -19,6 +19,8 @@ npm run dev -- --host 127.0.0.1
 
 ## Контент
 
+Visitor analytics and exclusion of your own test visits: [setup and browser exclusion links](docs/analytics.md). The implementation uses Vercel Web Analytics and runs only on the production portfolio hostname.
+
 - `src/content/showcase.ts`: категории с иконками, порядок карточек, названия, обложки и содержимое модальных окон. Три группы Feature / Goal / Result заполняются в `overview` каждого проекта; если подтверждённого текста нет, окно показывает временную подпись. Категории fintech / e-commerce / healthtech — временный список до уточнения автора.
 - `src/App.tsx`: имя и профессиональная подпись.
 - `portfolio-profile.md`: исходные редакционные материалы. Из них подготовлен текст кейса бухгалтерии; остальные окна содержат обложку и сообщение о будущем рассказе. Рабочие названия требуют проверки автором.
