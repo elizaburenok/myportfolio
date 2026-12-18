@@ -556,9 +556,15 @@ html[data-portfolio-style='cream'] .case-page-prototype {
   .case-page .story-overview { --overview-text-gap: 8px; width: 100%; margin-bottom: 24px; }
 }
 html[data-portfolio-style='cream'] .case-page-header { background: rgb(248 246 239 / 86%); }
-.case-page-title-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 16px; }
-.case-page-title-row h1 { text-align: center; }
-.case-page-title-row .case-back-icon { position: static; flex-shrink: 0; }
+.case-page-title-row {
+  --side-width: 44px;
+  display: grid;
+  grid-template-columns: var(--side-width) minmax(0, 1fr) var(--side-width);
+  align-items: center;
+  gap: 16px;
+}
+.case-page-title-row h1 { grid-column: 2; text-align: center; }
+.case-page-title-row .case-back-icon { position: static; grid-column: 1; width: var(--side-width); }
 .case-page-header h1 { margin: 0; font-size: 18px; line-height: 1.15; font-weight: 500; }
 .case-page-header a { color: inherit; }
 .case-page-image { position: relative; margin: 0; }
@@ -585,14 +591,10 @@ html[data-portfolio-style='cream'] .case-page-header { background: rgb(248 246 2
 @media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
   .case-image-track { scroll-behavior: smooth; }
 }
-.case-image-caption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: #a5b1c6; }
-html[data-portfolio-style='cream'] .case-image-caption { color: #706254; }
 .case-image-stage { aspect-ratio: 8 / 5; margin: 0; overflow: hidden; border: 1px solid #ffffff20; border-radius: 12px; background: #fff; }
 .case-image-stage img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: top; }
 .accounting-story-image { margin: 24px 0 0; min-width: 0; }
 .accounting-story-image img { display: block; width: 100%; height: auto; border-radius: 12px; }
-.accounting-story-image figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: #a5b1c6; }
-html[data-portfolio-style='cream'] .accounting-story-image figcaption { color: #706254; }
 .case-presentation-back { position: fixed; top: 16px; left: 24px; z-index: 20; font-size: 14px; }
 html[data-portfolio-style='cream'] .case-page :is(.story-overview-item h3, .story-overview-item p, .story-gallery-controls) { color: inherit; }
 

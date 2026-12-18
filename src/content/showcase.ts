@@ -7,8 +7,6 @@ import sberHealth from '../images/logo/sber.jpg'
 import inviteDetailsTexture from '../assets/covers/invite-2-texture.webp'
 import accountingPaymentPreview from '../assets/cases/accounting/payment-preview.webp'
 import accountingPaymentFlow from '../assets/cases/accounting/payment-flow.webp'
-import accountingPaymentGroup from '../assets/cases/accounting/simplified-tax-group-preview.webp'
-import accountingTaxGroup from '../assets/cases/accounting/tax-contributions-group-preview.webp'
 import outsourceCover from '../assets/covers/outsource-cover.webp'
 import dateInviteScreen from '../assets/cases/date-invite.jpg'
 import inviteHome from '../assets/cases/date-invite-home.webp'
@@ -125,7 +123,7 @@ export const showcaseProjects: Project[] = [
     ],
   },
   {
-    prototypeUrl: 'https://outsourcing-henna.vercel.app/home',
+    prototypeUrl: 'https://elizaburenok.github.io/Outsourcing/home',
     id: 'accounting', coverRegion: [.10, .09, .80, .72], title: 'Personal online accounting', image: accountingPaymentPreview, animatedPreview: accountingPaymentFlow, cardImage: outsourceCover, texture: outsourceCard, edge: '#9f99b2',
     description: 'An outsourced accounting service for businesses with employees. A personal accountant manages the books and prepares payments. The client sees what is due, when to pay, and what needs their attention.',
     role: 'Senior Product Designer · Tochka Bank',
@@ -135,10 +133,6 @@ export const showcaseProjects: Project[] = [
       result: '433 new service connections in November, 94% of target.',
     },
     Story: OutsourceStory,
-    gallery: [
-      { image: accountingPaymentGroup, alt: 'Simplified-tax payment group with two quarterly bills and a Pay all action' },
-      { image: accountingTaxGroup, alt: 'Tax and contribution group showing overdue bills alongside upcoming payments' },
-    ],
   },
   { id: 'invite-1', coverRegion: [.36, .36, .28, .23], title: 'Invite · Exploration', image: cover('invite-1'), edge: '#97a7ae' },
   {
