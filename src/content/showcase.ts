@@ -1,3 +1,7 @@
+import hypothesisMobileCover from '../assets/covers/hypothesis-mobile.webp'
+import savingsMobileCover from '../assets/covers/savings-mobile.webp'
+import risksMobileCover from '../assets/covers/risks-mobile.webp'
+import accountingMobileCover from '../assets/covers/accounting-mobile.webp'
 import { OutsourceStory } from './OutsourceStory'
 import type { CoverRegion } from '../design-system/coverFit'
 import tochka from '../images/logo/tochka.png'
@@ -49,6 +53,7 @@ export interface Project {
   status?: 'in-progress'
   image: string
   animatedPreview?: string
+  mobileCardImage?: string
   cardImage?: string
   coverRegion?: CoverRegion
   texture?: string
@@ -71,7 +76,7 @@ const cover = (name: string) => images[`../assets/projects/${name}.svg`]
 export const showcaseProjects: Project[] = [
   { id: 'intro', coverRegion: [.18, .16, .63, .53], title: 'Selected work', image: selectedWorkCover, texture: conceptCarPhoto, edge: '#a19a91' },
   {
-    id: 'hypothesis-testing', coverRegion: [.30, .08, .26, .45], title: 'Prototype Hypothesis Testing', image: hypothesisHome, cardImage: hypothesisCover, texture: hypothesisHome, edge: '#c4bbb5',
+    id: 'hypothesis-testing', coverRegion: [.30, .08, .26, .45], title: 'Prototype Hypothesis Testing', image: hypothesisHome, cardImage: hypothesisCover, mobileCardImage: hypothesisMobileCover, texture: hypothesisHome, edge: '#c4bbb5',
     prototypeUrl: 'https://elizaburenok.github.io/hypothesis-testing-demo/',
     prototypeLabel: 'Try moderator prototype',
     overview: {
@@ -107,7 +112,7 @@ export const showcaseProjects: Project[] = [
   },
   {
     prototypeUrl: './prototypes/tax-savings/index.html',
-    id: 'interface-1', coverRegion: [.07, .24, .86, .42], title: 'Money savings', status: 'in-progress', image: taxSavingsImage, cardImage: moneySavingsCover, texture: taxSavingsCard, edge: '#9d98ac',
+    id: 'interface-1', coverRegion: [.07, .24, .86, .42], title: 'Money savings', status: 'in-progress', image: taxSavingsImage, cardImage: moneySavingsCover, mobileCardImage: savingsMobileCover, texture: taxSavingsCard, edge: '#9d98ac',
     gallery: [
       { image: taxSavingsIllustration, alt: 'Tax Savings promotional illustration' },
       { image: taxSavingsActivation, alt: 'Tax Savings activation from the tax payment page' },
@@ -125,7 +130,7 @@ export const showcaseProjects: Project[] = [
   },
   {
     prototypeUrl: 'https://elizaburenok.github.io/Outsourcing/home',
-    id: 'accounting', coverRegion: [.10, .09, .80, .72], title: 'Personal online accounting', image: accountingPaymentPreview, animatedPreview: accountingPaymentFlow, cardImage: outsourceCover, texture: outsourceCard, edge: '#9f99b2',
+    id: 'accounting', coverRegion: [.10, .09, .80, .72], title: 'Personal online accounting', image: accountingPaymentPreview, animatedPreview: accountingPaymentFlow, cardImage: outsourceCover, mobileCardImage: accountingMobileCover, texture: outsourceCard, edge: '#9f99b2',
     description: 'An outsourced accounting service for businesses with employees. A personal accountant manages the books and prepares payments. The client sees what is due, when to pay, and what needs their attention.',
     role: 'Senior Product Designer · Tochka Bank',
     overview: {
@@ -139,7 +144,7 @@ export const showcaseProjects: Project[] = [
   {
     prototypeUrl: './prototypes/accounting-risks/index.html#/risks',
     hideCasePagePrototype: true,
-    id: 'risks', coverRegion: [.075, .155, .85, .53], title: "Clients' risks", image: pulseScreen, cardImage: clientsRisksCover, texture: pulseScreen, edge: '#fff',
+    id: 'risks', coverRegion: [.075, .155, .85, .53], title: "Clients' risks", image: pulseScreen, cardImage: clientsRisksCover, mobileCardImage: risksMobileCover, texture: pulseScreen, edge: '#fff',
     animatedPreview: pulseSphereLoop,
     overview: {
       feature: 'A dashboard of accounting checks, risks, and next steps.',

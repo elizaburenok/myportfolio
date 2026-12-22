@@ -26,4 +26,31 @@
   .research-layout :is(.research-home--index .research-home-title h1, .research-home--folder .research-home-title h1, .research-session-toolbar h1) { font-size: 1.5rem; }
   .research-layout .research-home--index .research-folder-grid--visual { grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
   .research-layout .research-folder-launch-preview { bottom: calc(3.75rem + env(safe-area-inset-bottom)); }
+
+  .research-layout .research-sidebar { padding: .5rem 14px; justify-content: flex-start; gap: 12px; }
+  .research-layout .research-sidebar-logo { width: 28px; height: 28px; flex-basis: 28px; }
+  .research-layout .research-sidebar-account { flex-direction: row; align-items: center; margin: 0 0 0 auto; }
+  .research-layout .research-index-filter-options {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 3px;
+    margin: -3px;
+  }
+  .research-layout .research-index-filter-view { width: auto; flex: 0 0 auto; }
+  .research-layout .research-index-filter-hover { display: none; }
+  .research-layout .research-index-filter-options .research-index-filter-view.is-selected {
+    background: color-mix(in srgb, var(--button-primary) 35%, white);
+  }
+  .research-layout .research-index-filter-view:not(.is-selected):hover { background: var(--secondary); }
+
+  .research-layout .research:not(.research--focused):has(.research-index-layout) {
+    padding-top: 40px;
+    padding-bottom: calc(8rem + env(safe-area-inset-bottom));
+  }
+  .research-layout .research-index-layout > :is(.research-folder-grid--visual, .research-index-empty) { margin-top: 24px; }
+  .research-home--index:has(.research-index-layout) .research-create-folder-action .research-folder-launch { width: 100%; }
+  .research-home--index:has(.research-index-layout) .research-create-folder-action .research-folder-launch-primary {
+    min-height: 56px;
+    height: 56px;
+  }
 }

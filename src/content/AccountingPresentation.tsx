@@ -1,5 +1,7 @@
 import { flushSync } from 'react-dom'
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEventHandler } from 'react'
+import { PortfolioLogo } from '../design-system/PortfolioLogo'
+import { CaseCloseLink } from '../design-system/CaseCloseLink'
 import flowMap from '../assets/cases/accounting/user-flow-map.png'
 import taxFlow from '../assets/cases/accounting/tax-flow-retina.webp'
 import taxFlowPoster from '../assets/cases/accounting/tax-flow-retina-poster.webp'
@@ -248,7 +250,7 @@ function slideVisual(id: string) {
   }
 }
 
-export function AccountingPresentation({ prototypeUrl }: { prototypeUrl?: string }) {
+export function AccountingPresentation({ prototypeUrl, onClose }: { prototypeUrl?: string; onClose: MouseEventHandler<HTMLAnchorElement> }) {
   const [page, setPage] = useState(() => Math.max(0, chapterFromUrl()))
   const [visiblePoints, setVisiblePoints] = useState(0)
   const heading = useRef<HTMLHeadingElement>(null)
@@ -346,9 +348,11 @@ export function AccountingPresentation({ prototypeUrl }: { prototypeUrl?: string
     window.scrollTo(0, 0)
     heading.current?.focus({ preventScroll: true })
   }, [id])
-  return <main className="ac-deck">
-    <a className="case-back case-presentation-back" href={document.documentElement.dataset.portfolioStyle === 'cream' ? '?style=cream' : './'}>← Back to portfolio</a>
-    {prototypeUrl && <a className="case-prototype-button case-presentation-prototype" href={prototypeUrl} target="_blank" rel="noopener noreferrer">View full prototype ↗</a>}
+  return <>
+    <PortfolioLogo className="portfolio-logo-fixed" />
+    <CaseCloseLink className="case-presentation-close" href={document.documentElement.dataset.portfolioStyle === 'cream' ? '?style=cream' : './'} onClick={onClose} />
+    {prototypeUrl && <a className="case-prototype-button case-presentation-prototype" data-case-fade href={prototypeUrl} target="_blank" rel="noopener noreferrer">View full prototype ↗</a>}
+    <main id="case-content" className="ac-deck" data-case-fade>
     <article key={id} className={`ac-slide ac-${id}${visual ? ' ac-media-first' : ''}`} aria-labelledby="ac-title" onClick={isGallery || hasNextPoint ? advance : undefined}>
       {visual}
       <section className={['release', 'delivered-work', 'results', 'product-problems'].includes(id) ? 'sr-only' : 'ac-copy'}>
@@ -405,5 +409,6 @@ export function AccountingPresentation({ prototypeUrl }: { prototypeUrl?: string
         <button type="button" className="ac-next" onClick={advance}>{hasNextScreen ? 'Next screen' : hasNextPoint ? 'Next point' : page === 0 ? 'Start case study' : page === chapters.length - 1 ? 'Restart' : 'Next'} <span aria-hidden="true">{page === chapters.length - 1 ? '↺' : '→'}</span></button>
       </nav>
     </footer>
-  </main>
+    </main>
+  </>
 }
