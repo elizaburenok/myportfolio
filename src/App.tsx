@@ -147,7 +147,7 @@ function ProjectGallery({ layout }: { layout: GalleryLayout }) {
             <p id={`work-summary-${id}`}>{summary}</p>
           </div>
         </div>
-        <a className="work-card-open" href={`?case=${id}${layout === 'strip' ? '' : `&layout=${layout}`}${document.documentElement.dataset.portfolioStyle === 'cream' ? '&style=cream' : ''}`}
+        <a className="work-card-open" href={`?case=${id}&layout=${layout}${document.documentElement.dataset.portfolioStyle === 'cream' ? '&style=cream' : ''}`}
           onClick={openProject}
           aria-label={`View ${title} project details`} aria-describedby={`work-summary-${id}${note ? ` work-note-${id}` : ''}${project.status === 'in-progress' ? ` work-status-${id}` : ''}`} />
       </article>)}
@@ -220,7 +220,7 @@ function GalleryIntro({ children, reduced, returningFromCase }: { children: Reac
 
 export function App({ cream = false, returningFromCase = false }: { cream?: boolean; returningFromCase?: boolean }) {
   const layoutParam = new URLSearchParams(location.search).get('layout')
-  const layout = layoutParam === 'canvas' || layoutParam === 'full-height' ? layoutParam : 'strip'
+  const layout = layoutParam === 'canvas' || layoutParam === 'strip' ? layoutParam : 'full-height'
   const socialRef = useBackdropContrast<HTMLElement>()
   const [selected, setSelected] = useState<Project | null>(null)
   const [finish, setFinish] = useState(1)
