@@ -62,10 +62,44 @@ function adaptResources(root) {
   }
 }
 
+function addSampleSessions() {
+  if (state.sampleSessionsInitialized) return
+  state.sampleSessionsInitialized = true
+  const { folders, sessions } = state.workspace
+  if (!folders.some(folder => folder.id === 'outsourcing')
+    || sessions.some(session => session.folderId === 'outsourcing')) return
+
+  for (const [index, day] of [21, 23, 25].entries()) {
+    const startedAt = Date.UTC(2026, 10, day, 12)
+    const endedAt = startedAt + 15 * 60 * 1000
+    sessions.push({
+      id: crypto.randomUUID(),
+      folderId: 'outsourcing',
+      name: `Demo participant ${index + 1}`,
+      nameConfirmed: true,
+      participantToken: crypto.randomUUID(),
+      status: 'closed',
+      createdAt: startedAt,
+      startedAt,
+      endedAt,
+      closedAt: endedAt,
+      lastSeen: null,
+      events: [],
+      notes: [],
+      hypothesisResults: {},
+      respondentNotes: '',
+      screenshots: [],
+      outcome: 'unmarked',
+      version: 'outsourcing-task-pilot-v1',
+    })
+  }
+}
+
 export async function startDemo() {
   globalThis.Buffer = Buffer
   database = await openDatabase()
   await withWorkspace(async api => {
+    addSampleSessions()
     localStorage.setItem('ux-moderator-key', api.key)
   })
   const nativeFetch = window.fetch.bind(window)

@@ -1,10 +1,17 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type MouseEventHandler } from 'react'
 import type { Project } from '../content/showcase'
 import { useReducedMotion } from './useReducedMotion'
 import { CaseImageSwitcher } from './CaseImageSwitcher'
 import { useBackdropContrast } from './useBackdropContrast'
+import { PortfolioLogo } from './PortfolioLogo'
+import { CaseCloseLink } from './CaseCloseLink'
 
-export function ProjectPage({ project, cream }: { project: Project; cream: boolean }) {
+export function ProjectPage({ project, cream, onClose }: { project: Project; cream: boolean; onClose: MouseEventHandler<HTMLAnchorElement> }) {
+  const layout = new URLSearchParams(location.search).get('layout')
+  const homeParams = new URLSearchParams()
+  if (cream) homeParams.set('style', 'cream')
+  if (layout === 'canvas' || layout === 'full-height') homeParams.set('layout', layout)
+  const homeHref = homeParams.size ? `?${homeParams}${homeParams.has('layout') ? '#projects' : ''}` : './'
   const [imageIndex, setImageIndex] = useState(0)
   const [animationReady, setAnimationReady] = useState(false)
   const reduced = useReducedMotion()
@@ -79,12 +86,12 @@ export function ProjectPage({ project, cream }: { project: Project; cream: boole
     <article>
       <header className="case-page-header">
         <div className="case-page-title-row">
-    <a className="case-back case-back-icon" href={cream ? '?style=cream' : './'} aria-label="Back to portfolio" title="Back to portfolio">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14" /></svg>
-    </a>
-          <h1>{project.title}</h1>
+          <PortfolioLogo />
+          <h1 data-case-fade>{project.title}</h1>
+          <CaseCloseLink href={homeHref} onClick={onClose} />
         </div>
       </header>
+      <div id="case-content" data-case-fade>
       <section className="story-overview" aria-label="Project overview">
         {overview.map(([title, body]) => <div className="story-overview-item" key={title}><h3>{title}</h3><p>{body}</p></div>)}
       </section>
@@ -112,8 +119,9 @@ export function ProjectPage({ project, cream }: { project: Project; cream: boole
         {section.image && <figure className="story-section-image"><img src={section.image} alt={section.imageAlt ?? ''} loading="lazy" /></figure>}
         {section.views && !section.viewsBeforeBody && <CaseImageSwitcher title={section.title} images={section.views} />}
       </section>)}
+      </div>
     </article>
   </main>
-    {project.prototypeUrl && !project.hideCasePagePrototype && <a ref={prototypeRef} className="social-links story-prototype case-page-prototype" href={project.prototypeUrl} target="_blank" rel="noopener noreferrer">{project.prototypeLabel ?? 'View full prototype'}</a>}
+    {project.prototypeUrl && !project.hideCasePagePrototype && <a ref={prototypeRef} className="social-links story-prototype case-page-prototype" data-case-fade href={project.prototypeUrl} target="_blank" rel="noopener noreferrer">{project.prototypeLabel ?? 'View full prototype'}</a>}
   </>
 }
