@@ -10,7 +10,7 @@ export function ProjectPage({ project, cream, onClose }: { project: Project; cre
   const layout = new URLSearchParams(location.search).get('layout')
   const homeParams = new URLSearchParams()
   if (cream) homeParams.set('style', 'cream')
-  if (layout === 'canvas' || layout === 'full-height') homeParams.set('layout', layout)
+  if (layout === 'canvas' || layout === 'full-height' || layout === 'strip') homeParams.set('layout', layout)
   const homeHref = homeParams.size ? `?${homeParams}${homeParams.has('layout') ? '#projects' : ''}` : './'
   const [imageIndex, setImageIndex] = useState(0)
   const [animationReady, setAnimationReady] = useState(false)
