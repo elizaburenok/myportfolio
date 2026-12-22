@@ -698,6 +698,9 @@ html:has(.case-page)::-webkit-scrollbar { display: none; }
   color: #f0f2f7;
   pointer-events: auto;
 }
+@media (min-width: 901px) {
+  .intro-desktop-break { display: none; }
+}
 @media (max-width: 600px), (max-height: 580px) {
   .portfolio:has([data-layout="full-height"]) .intro-copy {
     font-size: 15px;
@@ -711,7 +714,9 @@ html:has(.case-page)::-webkit-scrollbar { display: none; }
   container-type: size;
 }
 .work-cards[data-layout="full-height"] {
-  --card-width: min(90vw, 160cqh);
+  --cover-width: 1600;
+  --cover-height: 1057;
+  --card-width: min(90vw, calc(100cqh * var(--cover-width) / var(--cover-height)));
   --centered-inset: calc((100% - var(--card-width)) / 2);
   --card-start: calc((var(--centered-inset) + min(var(--centered-inset), clamp(48px, 5vw, 88px))) / 2);
   height: 100%;
@@ -727,8 +732,8 @@ html:has(.case-page)::-webkit-scrollbar { display: none; }
   scrollbar-width: none;
 }
 .work-cards[data-layout="full-height"] .work-card {
-  /* All four covers use this aspect ratio. Cap the height to keep the full width visible. */
-  height: min(100cqh, calc(var(--card-width) * 1057 / 1600));
+  height: auto;
+  aspect-ratio: var(--cover-width) / var(--cover-height);
   align-self: start;
   scroll-snap-align: start;
 }
@@ -737,11 +742,8 @@ html:has(.case-page)::-webkit-scrollbar { display: none; }
 
 @media (max-width: 900px) and (orientation: portrait) {
   .work-cards[data-layout="full-height"] {
-    --card-width: min(90vw, calc(100cqh * 1200 / 2157));
-  }
-  .work-cards[data-layout="full-height"] .work-card {
-    height: auto;
-    aspect-ratio: 1200 / 2157;
+    --cover-width: 1200;
+    --cover-height: 2157;
   }
   .work-cards[data-layout="full-height"] .work-image {
     object-position: center top;
