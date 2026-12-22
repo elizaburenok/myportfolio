@@ -275,7 +275,7 @@ export function App({ cream = false, returningFromCase = false }: { cream?: bool
       </div>
       <p aria-live="polite">{effects[variant][2]}</p>
       <LegacyProjectCarousel projects={carouselProjects} onOpen={setSelected} paused={Boolean(selected)} />
-    </main> : <main className={`portfolio${cream ? ' portfolio-cream' : ''}`} data-case-return={returningFromCase}
+    </main> : <main className={`portfolio${cream ? ' portfolio-cream' : ''}`} data-layout={layout} data-case-return={returningFromCase}
       style={backgroundDemo && !cream ? {
         '--preview-canvas': backgrounds[backgroundIndex].canvas,
         '--preview-glow': backgrounds[backgroundIndex].glow,
@@ -299,7 +299,7 @@ export function App({ cream = false, returningFromCase = false }: { cream?: bool
       <ProjectGallery layout={layout} />
       <footer className="social-footer">
       <nav ref={socialRef} className="social-links" aria-label="Social links">
-        <a href={`${import.meta.env.BASE_URL}eliza-burenok-cv.pdf`} target="_blank" rel="noopener noreferrer">CV</a>
+        <a className="cv-link" href={`${import.meta.env.BASE_URL}eliza-burenok-cv.pdf`} target="_blank" rel="noopener noreferrer">CV</a>
         <HoverLink effect={getLinkEffect()} href="https://www.linkedin.com/in/eliza-burenok/" target="_blank" rel="noopener noreferrer" label="LinkedIn" />
         <HoverLink effect={getLinkEffect()} href="https://t.me/elizaburenok" target="_blank" rel="noopener noreferrer" label="Telegram" />
         <HoverLink effect={getLinkEffect()} className="email-button" href="mailto:burenok.eliza@gmail.com" label="Email me" />
