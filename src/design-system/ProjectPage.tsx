@@ -1,34 +1,10 @@
-import { useEffect, useRef, useState, type MouseEventHandler } from 'react'
+import { useEffect, useState, type MouseEventHandler } from 'react'
 import type { Project } from '../content/showcase'
 import { useReducedMotion } from './useReducedMotion'
 import { CaseImageSwitcher } from './CaseImageSwitcher'
 import { useBackdropContrast } from './useBackdropContrast'
 import { PortfolioLogo } from './PortfolioLogo'
 import { CaseCloseLink } from './CaseCloseLink'
-
-function CaseProgressNote() {
-  const note = useRef<HTMLDivElement>(null)
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    if (!note.current) return
-    const observer = new IntersectionObserver(([entry]) => {
-      setVisible(entry.intersectionRatio >= .5)
-    }, { threshold: .5 })
-    observer.observe(note.current)
-    return () => observer.disconnect()
-  }, [])
-
-  return <div ref={note} className="case-progress-note" data-visible={visible}>
-    <div className="case-progress-build" aria-hidden="true">
-      {[5, 4, 3].map((count, row) => <div className="case-progress-row" key={count}>
-        {Array.from({ length: count }, (_, brick) => <span className="case-progress-brick" key={brick}
-          style={{ animationDelay: `${(row * 5 + brick) * 90}ms` }} />)}
-      </div>)}
-    </div>
-    <p>Under construction</p>
-  </div>
-}
 
 export function ProjectPage({ project, cream, onClose }: { project: Project; cream: boolean; onClose: MouseEventHandler<HTMLAnchorElement> }) {
   const layout = new URLSearchParams(location.search).get('layout')
@@ -106,7 +82,7 @@ export function ProjectPage({ project, cream, onClose }: { project: Project; cre
   }, [reduced])
 
   return <>
-    <main className="case-page">
+    <main className="case-page" data-status={project.status}>
     <article>
       <header className="case-page-header">
         <div className="case-page-title-row">
@@ -143,7 +119,7 @@ export function ProjectPage({ project, cream, onClose }: { project: Project; cre
         {section.image && <figure className="story-section-image"><img src={section.image} alt={section.imageAlt ?? ''} loading="lazy" /></figure>}
         {section.views && !section.viewsBeforeBody && <CaseImageSwitcher title={section.title} images={section.views} />}
       </section>)}
-      {project.status === 'in-progress' && <CaseProgressNote />}
+      {project.status === 'in-progress' && <p className="case-progress-note">Under construction</p>}
       </div>
     </article>
   </main>

@@ -14,6 +14,7 @@ import './cream.css'
 const loadApp = () => import('./App').then(module => ({ default: module.App }))
 const App = lazy(loadApp)
 const AccountingPresentation = lazy(() => import('./content/AccountingPresentation').then(module => ({ default: module.AccountingPresentation })))
+const ConstructionDemo = lazy(() => import('./design-system/ConstructionDemo'))
 
 const initialUrl = new URL(window.location.href)
 const portfolioTitle = document.title
@@ -87,6 +88,7 @@ function PortfolioRoute() {
 
   if (accountingPresentation) return <AccountingPresentation prototypeUrl={project?.prototypeUrl} onClose={closeCase} />
   if (project) return <ProjectPage key={project.id} project={project} cream={cream} onClose={closeCase} />
+  if (url.searchParams.has('construction-demo')) return <ConstructionDemo />
   if (url.searchParams.has('link-demo')) return <LinkHoverDemo cream={cream} />
   return <App cream={cream} returningFromCase={initialUrl.searchParams.has('case')} />
 }
