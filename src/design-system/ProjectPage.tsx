@@ -82,7 +82,7 @@ export function ProjectPage({ project, cream, onClose }: { project: Project; cre
   }, [reduced])
 
   return <>
-    <main className="case-page">
+    <main className="case-page" data-status={project.status}>
     <article>
       <header className="case-page-header">
         <div className="case-page-title-row">
@@ -119,6 +119,7 @@ export function ProjectPage({ project, cream, onClose }: { project: Project; cre
         {section.image && <figure className="story-section-image"><img src={section.image} alt={section.imageAlt ?? ''} loading="lazy" /></figure>}
         {section.views && !section.viewsBeforeBody && <CaseImageSwitcher title={section.title} images={section.views} />}
       </section>)}
+      {project.status === 'in-progress' && <p className="case-progress-note">Under construction</p>}
       </div>
     </article>
   </main>

@@ -36,10 +36,6 @@ import outsourceCard from '../assets/covers/outsource-card.webp'
 import taxSavingsCard from '../assets/covers/tax-savings-card.webp'
 import moneySavingsCover from '../assets/covers/money-savings-cover.webp'
 import selectedWorkCover from '../assets/covers/selected-work.webp'
-import taxSavingsImage from '../assets/cases/tax-savings.png'
-import taxSavingsIllustration from '../assets/cases/tax-savings-tasks.png'
-import taxSavingsActivation from '../assets/cases/tax-savings-payment.png'
-import taxSavingsOffer from '../assets/cases/tax-savings-offer.png'
 
 export const categories = [
   { company: 'Tochka Bank', icon: tochka, href: 'https://tochka.com/' },
@@ -112,12 +108,8 @@ export const showcaseProjects: Project[] = [
   },
   {
     prototypeUrl: './prototypes/tax-savings/index.html',
-    id: 'interface-1', coverRegion: [.07, .24, .86, .42], title: 'Money savings', status: 'in-progress', image: taxSavingsImage, cardImage: moneySavingsCover, mobileCardImage: savingsMobileCover, texture: taxSavingsCard, edge: '#9d98ac',
-    gallery: [
-      { image: taxSavingsIllustration, alt: 'Tax Savings promotional illustration' },
-      { image: taxSavingsActivation, alt: 'Tax Savings activation from the tax payment page' },
-      { image: taxSavingsOffer, alt: 'Tax Savings promotional dialog' },
-    ],
+    hideCasePagePrototype: true,
+    id: 'interface-1', coverRegion: [.07, .24, .86, .42], title: 'Money savings', status: 'in-progress', image: moneySavingsCover, mobileCardImage: savingsMobileCover, texture: taxSavingsCard, edge: '#9d98ac',
     overview: {
       feature: 'Tax Savings offers within paid-plan tasks.',
       goal: 'Increase activation without interrupting payments.',
@@ -135,7 +127,7 @@ export const showcaseProjects: Project[] = [
     role: 'Senior Product Designer · Tochka Bank',
     overview: {
       feature: 'A shared workspace for owners and accountants to manage payments.',
-      goal: 'Show what’s up to date and what needs attention.',
+      goal: 'Reduce requests to accountants by letting business owners pay their taxes themselves.',
       result: '433 new service connections in November, 94% of target.',
     },
     Story: OutsourceStory,
