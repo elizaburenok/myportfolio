@@ -44,10 +44,10 @@ const particleVariants: { key: ParticleVariant; name: string; description: strin
 ]
 
 const featuredProjects = [
-  { id: 'accounting', title: 'Personal online accounting', summary: 'A shared workspace where business owners track payments and deadlines with their personal accountant.' },
-  { id: 'risks', title: "Clients' risks", summary: 'A dashboard helping entrepreneurs spot accounting risks and keep track of upcoming payments.' },
+  { id: 'accounting', title: 'Personal online accounting', period: 'Winter 2026', summary: 'A shared workspace where business owners track payments and deadlines with their personal accountant.' },
+  { id: 'risks', title: "Clients' risks", period: 'Summer 2026', summary: 'A dashboard helping entrepreneurs spot accounting risks and keep track of upcoming payments.' },
   { id: 'interface-1', title: 'Money savings', summary: 'Business owners can set money aside for taxes while reviewing upcoming tasks or finishing a payment.' },
-  { id: 'hypothesis-testing', title: 'Hypothesis Testing', note: 'Side project', summary: 'A workspace to define hypotheses, run moderated prototype sessions, and review findings with notes and screenshots.' },
+  { id: 'hypothesis-testing', title: 'Hypothesis Testing', note: 'Side project', period: 'Winter 2026', summary: 'A workspace to define hypotheses, run moderated prototype sessions, and review findings with notes and screenshots.' },
 ].map(card => ({ ...card, project: showcaseProjects.find(project => project.id === card.id)! }))
 
 type GalleryLayout = 'strip' | 'canvas' | 'full-height'
@@ -128,29 +128,170 @@ function ProjectGallery({ layout }: { layout: GalleryLayout }) {
     }
   }, [reduced, layout])
 
+  useEffect(() => {
+    const row = rowRef.current
+    if (!row || reduced || layout !== 'full-height') return
+    const slots = Array.from(row.querySelectorAll<HTMLElement>('.work-card-slot'))
+    const cards = Array.from(row.querySelectorAll<HTMLElement>('.work-card'))
+    const [firstSlot] = slots
+    if (!firstSlot) return
+
+    let frame = 0
+    let settleTimer = 0
+    let alignmentFrame = 0
+    let alignmentPosition: number | undefined
+    let activeCard: HTMLElement | undefined
+    let snapOffsets: number[] = []
+    let focusRange = 0
+    const hasScrollEnd = typeof row.onscrollend !== 'undefined'
+    const hoverInput = window.matchMedia('(hover: hover)')
+
+    // Measure the fixed snap slots on resize and use only scrollLeft during scrolling.
+    const measureSlots = () => {
+      const start = firstSlot.offsetLeft
+      snapOffsets = slots.map(slot => slot.offsetLeft - start)
+      focusRange = firstSlot.offsetWidth / 2
+    }
+    measureSlots()
+    const observer = new ResizeObserver(measureSlots)
+    observer.observe(row)
+
+    const updateScale = () => {
+      frame = 0
+      if (openingAnimation.current) return
+
+      const position = row.scrollLeft
+      const index = snapOffsets.findIndex(offset => Math.abs(offset - position) < focusRange)
+      const card = cards[index]
+      if (!row.hasAttribute('data-scrolling')) row.setAttribute('data-scrolling', '')
+      if (activeCard !== card) activeCard?.style.removeProperty('transform')
+      activeCard = card
+      if (!card) return
+
+      const proximity = 1 - Math.abs(snapOffsets[index] - position) / focusRange
+      const emphasis = proximity * proximity * (3 - 2 * proximity)
+      card.style.transform = `scale(${1 + .007 * emphasis})`
+    }
+
+    const finishScroll = () => {
+      window.clearTimeout(settleTimer)
+      cancelAnimationFrame(alignmentFrame)
+      alignmentFrame = 0
+      row.removeAttribute('data-wheel-scrolling')
+      cancelAnimationFrame(frame)
+      frame = 0
+      row.removeAttribute('data-scrolling')
+      activeCard?.style.removeProperty('transform')
+      activeCard = undefined
+    }
+
+    const settleWheel = () => {
+      const position = row.scrollLeft
+      const target = snapOffsets.reduce((nearest, offset) =>
+        Math.abs(offset - position) < Math.abs(nearest - position) ? offset : nearest)
+      const distance = target - position
+      if (Math.abs(distance) <= 1 || openingAnimation.current) {
+        finishScroll()
+        return
+      }
+      const duration = Math.min(420, 200 + Math.abs(distance) * .5)
+      const start = performance.now()
+      const advance = (time: number) => {
+        if (openingAnimation.current) return finishScroll()
+        const progress = Math.max(0, Math.min(1, (time - start) / duration))
+        alignmentPosition = position + distance * progress * progress * (3 - 2 * progress)
+        row.scrollTo({ left: alignmentPosition, behavior: 'instant' })
+        updateScale()
+        if (progress < 1) alignmentFrame = requestAnimationFrame(advance)
+        else finishScroll()
+      }
+      alignmentFrame = requestAnimationFrame(advance)
+    }
+    const scheduleWheelSettle = () => {
+      window.clearTimeout(settleTimer)
+      settleTimer = window.setTimeout(settleWheel, 110)
+    }
+    const onWheel = (event: WheelEvent) => {
+      if (event.ctrlKey || (!event.deltaX && !event.shiftKey)) return
+      row.removeAttribute('data-touch-input')
+      if (!row.hasAttribute('data-wheel-scrolling')) row.setAttribute('data-wheel-scrolling', '')
+      cancelAnimationFrame(alignmentFrame)
+      alignmentFrame = 0
+      alignmentPosition = undefined
+      scheduleWheelSettle()
+    }
+    const onTouchStart = () => {
+      finishScroll()
+      alignmentPosition = undefined
+      row.setAttribute('data-touch-input', '')
+    }
+    const onScrollEnd = () => {
+      if (!row.hasAttribute('data-wheel-scrolling')) finishScroll()
+    }
+    const onScroll = () => {
+      if (alignmentPosition !== undefined && Math.abs(alignmentPosition - row.scrollLeft) <= 1) return
+      alignmentPosition = undefined
+      cancelAnimationFrame(alignmentFrame)
+      alignmentFrame = 0
+      if (!frame) frame = requestAnimationFrame(updateScale)
+      if (hoverInput.matches && !row.hasAttribute('data-touch-input') && !row.hasAttribute('data-wheel-scrolling')) {
+        row.setAttribute('data-wheel-scrolling', '')
+      }
+      if (row.hasAttribute('data-wheel-scrolling')) scheduleWheelSettle()
+      else if (!hasScrollEnd) {
+        window.clearTimeout(settleTimer)
+        settleTimer = window.setTimeout(onScrollEnd, 120)
+      }
+    }
+    row.addEventListener('wheel', onWheel, { passive: true })
+    row.addEventListener('touchstart', onTouchStart, { passive: true })
+    row.addEventListener('scroll', onScroll, { passive: true })
+    if (hasScrollEnd) row.addEventListener('scrollend', onScrollEnd)
+    return () => {
+      row.removeEventListener('wheel', onWheel)
+      row.removeEventListener('touchstart', onTouchStart)
+      row.removeAttribute('data-touch-input')
+      row.removeEventListener('scroll', onScroll)
+      row.removeEventListener('scrollend', onScrollEnd)
+      observer.disconnect()
+      window.clearTimeout(settleTimer)
+      finishScroll()
+    }
+  }, [reduced, layout])
+
   return <section id="projects" className="work-gallery" aria-label="Projects">
     <div ref={rowRef} className="work-cards" data-layout={layout}>
-      {cards.map(({ id, title, note, summary, project }, index) => <article key={id} className="work-card" data-project={id} data-status={project.status}>
-        <div className="work-media">
-          <picture className="work-cover">
-            {layout === 'full-height' && project.mobileCardImage &&
-              <source media="(max-width: 900px) and (orientation: portrait)" srcSet={project.mobileCardImage} />}
-            <img className="work-image" src={project.cardImage ?? project.image} alt={project.overview?.feature}
-              loading={index === 0 ? 'eager' : 'lazy'} decoding="async" fetchPriority={index === 0 ? 'high' : 'auto'} />
-          </picture>
-          {project.status === 'in-progress' && <span className="work-status" id={`work-status-${id}`}>In progress</span>}
-          <div className="work-description">
-            <div className="work-card-heading">
-              <h3>{title}</h3>
-              {note && <span className="work-pet-note" id={`work-note-${id}`}>{note}</span>}
+      {cards.map(({ id, title, note, period, summary, project }, index) => {
+        const descriptionIds = [
+          `work-summary-${id}`,
+          period && `work-period-${id}`,
+          note && `work-note-${id}`,
+          project.status === 'in-progress' && `work-status-${id}`,
+        ].filter(Boolean).join(' ')
+        const card = <article key={id} className="work-card" data-project={id} data-status={project.status}>
+          <div className="work-media">
+            <picture className="work-cover">
+              {layout === 'full-height' && project.mobileCardImage &&
+                <source media="(max-width: 900px) and (orientation: portrait)" srcSet={project.mobileCardImage} />}
+              <img className="work-image" src={project.cardImage ?? project.image} alt={project.overview?.feature}
+                loading={index === 0 ? 'eager' : 'lazy'} decoding="async" fetchPriority={index === 0 ? 'high' : 'auto'} />
+            </picture>
+            {project.status === 'in-progress' && <span className="work-status" id={`work-status-${id}`}>In progress</span>}
+            <div className="work-description">
+              <div className="work-card-heading">
+                <h3>{title}</h3>
+                {note && <span className="work-pet-note" id={`work-note-${id}`}>{note}</span>}
+              </div>
+              <p id={`work-summary-${id}`}>{summary}</p>
+              {period && <span className="work-pet-note" id={`work-period-${id}`}>{period}</span>}
             </div>
-            <p id={`work-summary-${id}`}>{summary}</p>
           </div>
-        </div>
-        <a className="work-card-open" href={`?case=${id}&layout=${layout}${document.documentElement.dataset.portfolioStyle === 'cream' ? '&style=cream' : ''}`}
-          onClick={openProject}
-          aria-label={`View ${title} project details`} aria-describedby={`work-summary-${id}${note ? ` work-note-${id}` : ''}${project.status === 'in-progress' ? ` work-status-${id}` : ''}`} />
-      </article>)}
+          <a className="work-card-open" href={`?case=${id}&layout=${layout}${document.documentElement.dataset.portfolioStyle === 'cream' ? '&style=cream' : ''}`}
+            onClick={openProject}
+            aria-label={`View ${title} project details`} aria-describedby={descriptionIds} />
+        </article>
+        return layout === 'full-height' ? <div key={id} className="work-card-slot">{card}</div> : card
+      })}
     </div>
   </section>
 }
@@ -237,11 +378,17 @@ export function App({ cream = false, returningFromCase = false }: { cream?: bool
   const reduced = useReducedMotion()
   const closeProject = useCallback(() => setSelected(null), [])
   const biography = <>
-        <h1>Hi, I'm Eliza Burenok.</h1>
-        <div className="intro-copy">
-          <p>I’m a senior product designer with six years of experience,<br className="intro-desktop-break" />{' '}and I lead an AI team in the design community.<br /><span className="intro-company-phrase">At<CompanyLink category={categories[0]} /></span>, I built an online accounting product.</p>
-          <p>Previously, I designed a product for launching promotions and curated collections <span className="intro-company-phrase">at<CompanyLink category={categories[2]} /></span> and the lab tests storefront <span className="intro-company-phrase">at<CompanyLink category={categories[1]} /></span>.</p>
-        </div>
+    <h1>Hi, I'm Eliza.</h1>
+    <div className="intro-copy">
+      <p className="intro-role">A senior product designer at{' '}<CompanyLink category={categories[0]} />.</p>
+      <div className="intro-previous">
+        <p id="intro-previous-label" className="intro-previous-label">Previously</p>
+        <ul className="intro-previous-companies" role="list" aria-labelledby="intro-previous-label">
+          <li><CompanyLink category={categories[2]} /></li>
+          <li><CompanyLink category={categories[1]} /></li>
+        </ul>
+      </div>
+    </div>
   </>
   return <>
     {edgeDemo ? <main className="card-demo material-demo" lang="ru">

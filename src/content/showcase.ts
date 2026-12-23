@@ -135,7 +135,7 @@ export const showcaseProjects: Project[] = [
     role: 'Senior Product Designer · Tochka Bank',
     overview: {
       feature: 'A shared workspace for owners and accountants to manage payments.',
-      goal: 'Show what’s up to date and what needs attention.',
+      goal: 'Reduce requests to accountants by letting business owners pay their taxes themselves.',
       result: '433 new service connections in November, 94% of target.',
     },
     Story: OutsourceStory,
