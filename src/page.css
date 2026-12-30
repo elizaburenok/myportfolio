@@ -530,7 +530,7 @@ button.story-gallery-page:hover { background: #ffffff12; color: #e0e5ef; }
 html[data-portfolio-style='cream'] .portfolio-logo { outline-color: rgb(81 65 54 / 22%); }
 .portfolio-logo-fixed { position: fixed; inset: var(--portfolio-logo-offset) auto auto var(--portfolio-logo-offset); z-index: 5; }
 .case-back.case-close { display: inline-flex; align-items: center; justify-content: center; padding: 0; color: #edf0f5; border: 0; background: #171a20; }
-.case-close:hover { background: #292f3a; }
+.case-back.case-close:hover { background: #292f3a; }
 .case-page .story-overview {
   --overview-text-gap: 5px;
   width: min(100%, 994px);
@@ -586,7 +586,10 @@ html[data-portfolio-style='cream'] .case-page-header { background: rgb(248 246 2
 .case-page-title-row h1 { grid-column: 2; text-align: center; }
 .case-page-title-row > :is(.portfolio-logo, .case-close) { align-self: start; }
 .case-page-title-row .case-close { grid-column: 3; }
-.case-page-header h1 { margin: 0; font-size: 18px; line-height: 1.15; font-weight: 500; }
+.case-page-header h1 {
+  margin: 0;
+  font: 400 18px/1.15 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+}
 .case-page-header a { color: inherit; }
 .case-page-image { position: relative; margin: 0; }
 .case-page-image img { display: block; width: 100%; max-height: 75svh; object-fit: contain; border-radius: 16px; }
