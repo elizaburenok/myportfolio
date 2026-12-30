@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { categories, showcaseProjects } from './content/showcase'
+import { CaseCloseIcon } from './design-system/CaseCloseLink'
 import { useReducedMotion } from './design-system/useReducedMotion'
 import './focus-gallery.css'
 
@@ -8,7 +9,7 @@ const studies = [
   { id: 'risks', headline: 'Spotting risks early', credit: 'Tochka Bank, 2026' },
   { id: 'interface-1', headline: 'Saving for tax day', credit: 'Tochka Bank · In progress' },
   { id: 'hypothesis-testing', headline: 'Testing a prototype', credit: 'Side project, 2026' },
-].map(study => ({ ...study, project: showcaseProjects.find(p => p.id === study.id)! }))
+].map(study => ({ ...study, project: showcaseProjects.find(project => project.id === study.id)! }))
 
 const indexOf = (position: number) => (position % studies.length + studies.length) % studies.length
 const number = (value: number) => String(value).padStart(2, '0')
@@ -55,7 +56,7 @@ function Header({ reduced, returningFromCase }: { reduced: boolean; returningFro
         if (intro || event.target === event.currentTarget) event.currentTarget.close()
       }}>
       <div className="focus-bio-copy">
-        <h2 id="bio-heading">Hi, I’m Eliza Burenok.</h2>
+        <h2 id="bio-heading">Hi, I’m Eliza Burenok</h2>
         {intro ? <p>Senior product designer at {company(categories[0])}</p>
           : <dl className="focus-experience">
             <div>
@@ -73,7 +74,9 @@ function Header({ reduced, returningFromCase }: { reduced: boolean; returningFro
           </dl>}
       </div>
       {intro ? <button className="focus-skip" aria-label="Skip introduction" />
-        : <button className="focus-close" onClick={() => dialog.current?.close()}>Close</button>}
+        : <button type="button" className="case-back case-close focus-close" aria-label="Close" onClick={() => dialog.current?.close()}>
+          <CaseCloseIcon />
+        </button>}
     </dialog>
   </header>
 }
@@ -102,20 +105,60 @@ export function FocusGallery({ returningFromCase = false }: { returningFromCase?
   useEffect(() => {
     let lastWheel = 0
     let distance = 0
-    let moved = false
+    let movedDirection = 0
+    let tailSamples = 0
+    let renewedDistance = 0
+    let horizontalGesture = false
     const onWheel = (event: WheelEvent) => {
-      if (event.ctrlKey || document.querySelector('dialog[open]')) return
-      if (event.timeStamp - lastWheel > 160) {
-        moved = false
+      if (event.defaultPrevented || event.ctrlKey || document.querySelector('dialog[open]')) return
+      if (event.timeStamp - lastWheel > 180) {
         distance = 0
+        movedDirection = 0
+        tailSamples = 0
+        renewedDistance = 0
+        horizontalGesture = false
       }
       lastWheel = event.timeStamp
-      const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY
-      distance += delta * (event.deltaMode ? 30 : 1)
-      if (!moved && Math.abs(distance) >= 45) {
-        move(Math.sign(distance))
-        moved = true
+      const horizontalMovement = Math.abs(event.deltaX)
+      if (!horizontalGesture && horizontalMovement > 0 && horizontalMovement >= Math.abs(event.deltaY) * .75) {
+        horizontalGesture = true
+        distance = 0
       }
+      // Keep claiming the horizontal gesture even as its momentum changes.
+      if (horizontalGesture && event.cancelable) event.preventDefault()
+      const units = event.deltaMode === 1 ? 30 : event.deltaMode === 2 ? window.innerHeight : 1
+      const delta = (horizontalGesture ? event.deltaX : event.deltaY) * units
+      if (!delta) return
+      const direction = Math.sign(delta)
+      const threshold = horizontalGesture ? 20 : 45
+      if (direction === movedDirection) {
+        // A small wobble during a reversal cancels only that much travel.
+        distance = direction * Math.min(0, direction * (distance + delta))
+        // A swipe can coast for over a second. Look for a fresh push after
+        // the tail has settled, rather than unlocking on a fixed timer.
+        if (Math.abs(delta) <= 3) {
+          tailSamples++
+          renewedDistance = 0
+          return
+        }
+        if (tailSamples < 2 || Math.abs(delta) < 8) {
+          if (tailSamples < 2) tailSamples = 0
+          renewedDistance = 0
+          return
+        }
+        const confirmingPush = renewedDistance !== 0
+        renewedDistance += delta
+        if (!confirmingPush || Math.abs(renewedDistance) < threshold) return
+      } else {
+        renewedDistance = 0
+        distance += delta
+        if (Math.abs(distance) < threshold) return
+      }
+      movedDirection = direction
+      tailSamples = 0
+      renewedDistance = 0
+      distance = 0
+      move(direction)
     }
     const onKey = (event: KeyboardEvent) => {
       if (event.altKey || event.metaKey || event.ctrlKey || document.querySelector('dialog[open]')) return
@@ -126,10 +169,10 @@ export function FocusGallery({ returningFromCase = false }: { returningFromCase?
       }
     }
     window.addEventListener('keydown', onKey)
-    window.addEventListener('wheel', onWheel, { passive: true })
+    window.addEventListener('wheel', onWheel, { capture: true, passive: false })
     return () => {
       window.removeEventListener('keydown', onKey)
-      window.removeEventListener('wheel', onWheel)
+      window.removeEventListener('wheel', onWheel, true)
     }
   }, [])
 
@@ -186,7 +229,7 @@ export function FocusGallery({ returningFromCase = false }: { returningFromCase?
               </span>
             </span>
           </>
-          return <div key={position + slot} className="focus-card" data-slot={slot} inert={Math.abs(slot) > 1}>
+          return <div key={position + slot} className="focus-card" data-project={id} data-slot={slot} inert={Math.abs(slot) > 1}>
             {focused
               ? <a ref={center} href={'?case=' + id} aria-label={'Open case study: ' + title}>{contents}</a>
               : <button tabIndex={-1} aria-label={'Show ' + title} onClick={() => move(slot)}>{contents}</button>}

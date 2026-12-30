@@ -1,12 +1,16 @@
+/* Keep horizontal overscroll from navigating browser history on the gallery. */
+html:has(.focus-demo):not(:has(.focus-bio[open])) { overscroll-behavior-x: none; }
+
 .focus-demo {
   --serif: 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif;
   --accent: #c1ee91;
-  --slide: 550ms cubic-bezier(.22, .72, .18, 1);
+  --slide: 680ms cubic-bezier(.38, .08, .22, 1);
   position: relative;
   isolation: isolate;
   height: 100svh;
   min-height: 320px;
   overflow: hidden;
+  overscroll-behavior-x: none;
   color: #fffef9;
   background: #121317;
   letter-spacing: -.025em;
@@ -76,14 +80,23 @@
 }
 
 .focus-header .social-links {
-  --floating-fill-opacity: .94;
-  top: 36px;
+  --floating-fill-opacity: .52;
+  position: absolute;
+  top: max(36px, env(safe-area-inset-top));
   bottom: auto;
   background: linear-gradient(rgb(20 20 23 / var(--floating-fill-opacity)), rgb(8 8 10 / var(--floating-fill-opacity))) padding-box;
-  box-shadow: 0 12px 40px rgb(0 0 0 / 28%);
+  -webkit-backdrop-filter: blur(28px);
+  backdrop-filter: blur(28px);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 16%);
+  color: #f0f3f9;
 }
 .focus-header .social-links::before,
-.focus-header .social-links::after { opacity: .65; }
+.focus-header .social-links::after { opacity: .48; }
+.focus-header .social-links .email-button {
+  background: rgb(8 8 10 / 26%);
+  border-color: rgb(255 255 255 / 16%);
+  box-shadow: none;
+}
 .focus-about {
   padding: 0;
   border: 0;
@@ -95,7 +108,7 @@
 .focus-about:hover { opacity: .6; }
 @media (max-width: 520px) {
   .focus-header .social-links {
-    top: 32px;
+    top: max(32px, env(safe-area-inset-top));
     max-width: calc(100% - 16px);
     flex-wrap: nowrap;
     gap: clamp(8px, 3vw, 14px);
@@ -173,17 +186,10 @@
 a.focus-company:hover { text-decoration: underline; text-underline-offset: .2em; }
 .focus-close {
   position: absolute;
-  top: 18px;
-  right: 18px;
-  color: inherit;
-  background: #19191b;
-  border: 1px solid #ffffff30;
-  padding: 9px 18px;
-  border-radius: 14px;
-  font-size: 15px;
+  top: var(--portfolio-logo-offset);
+  right: var(--portfolio-logo-offset);
   cursor: pointer;
 }
-.focus-close:hover { background: #29292c; }
 @media (max-width: 420px) {
   .focus-close {
     position: static;
@@ -243,6 +249,7 @@ a.focus-company:hover { text-decoration: underline; text-underline-offset: .2em;
 .focus-card[data-slot="2"] { left: 115%; }
 .focus-card > * { width: 100%; text-align: left; }
 .focus-frame {
+  position: relative;
   display: block;
   aspect-ratio: 16 / 9;
   overflow: hidden;
@@ -251,6 +258,14 @@ a.focus-company:hover { text-decoration: underline; text-underline-offset: .2em;
   opacity: var(--cover-opacity, .76);
   transition: opacity .4s;
 }
+.focus-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: inherit;
+  pointer-events: none;
+}
 .focus-frame img {
   display: block;
   width: 100%;
@@ -258,6 +273,7 @@ a.focus-company:hover { text-decoration: underline; text-underline-offset: .2em;
   object-fit: cover;
   transition: transform .6s ease;
 }
+.focus-card[data-project="hypothesis-testing"] .focus-frame img { object-position: center 15%; }
 .focus-index, .focus-label {
   display: flex;
   align-items: center;
@@ -307,7 +323,7 @@ a.focus-company:hover { text-decoration: underline; text-underline-offset: .2em;
   background: var(--accent);
   border-radius: 50%;
 }
-.focus-description { position: absolute; bottom: 5.9svh; width: 100%; text-align: center; }
+.focus-description { position: absolute; bottom: max(5.9svh, env(safe-area-inset-bottom)); width: 100%; text-align: center; }
 .focus-description h1 {
   margin: 0;
   font: 400 32px/1.07 var(--serif);
@@ -339,13 +355,21 @@ a.focus-company:hover { text-decoration: underline; text-underline-offset: .2em;
   .focus-gallery { top: 46%; }
   .focus-track { width: 186vw; left: 50%; transform: translateX(-50%); }
   .focus-card:not([data-slot="0"]) :is(.focus-index, .focus-label) { opacity: 0; }
-  .focus-description { padding: 0 14px; bottom: 7svh; }
+  .focus-description { padding: 0 14px; bottom: max(7svh, env(safe-area-inset-bottom)); }
   .focus-description h1 { font-size: clamp(28px, min(8.6vw, 5svh), 32px); text-wrap: balance; }
   .focus-description p { font-size: clamp(17px, 4.3vw, 20px); }
 }
+@media (max-height: 480px) {
+  .focus-header .social-links { top: max(12px, env(safe-area-inset-top)); }
+}
+@media (max-height: 400px) and (orientation: portrait) {
+  .focus-track { width: min(186vw, 112svh); }
+  .focus-description { bottom: max(3svh, env(safe-area-inset-bottom)); }
+  .focus-description h1 { font-size: 24px; }
+}
 @media (max-height: 530px) and (orientation: landscape) {
   .focus-gallery { top: max(50%, 170px); }
-  .focus-description { bottom: 3svh; }
+  .focus-description { bottom: max(3svh, env(safe-area-inset-bottom)); }
   .focus-description h1 { font-size: 28px; }
   .focus-description p { font-size: 16px; }
   .focus-track { width: min(80vw, 120svh); }
