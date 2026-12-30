@@ -2,6 +2,7 @@ import { lazy, startTransition, StrictMode, Suspense, useCallback, useEffect, us
 import { createRoot } from 'react-dom/client'
 import { LinkHoverDemo } from './design-system/LinkHoverDemo'
 import { ProjectPage } from './design-system/ProjectPage'
+import { FocusGallery } from './FocusGallery'
 import { showcaseProjects } from './content/showcase'
 import { inject } from '@vercel/analytics'
 import { initializeAnalytics } from './analytics/initializeAnalytics'
@@ -22,12 +23,30 @@ const cream = initialUrl.searchParams.get('style') === 'cream'
 if (cream) document.documentElement.dataset.portfolioStyle = 'cream'
 const analyticsMessage = initializeAnalytics({ production: import.meta.env.PROD, browser: window, inject })
 
+function legacyLayout(params: URLSearchParams) {
+  const layout = params.get('layout')
+  if (layout === 'canvas' || layout === 'full-height' || layout === 'strip') return layout
+}
+
+function usesLegacyGallery(params: URLSearchParams) {
+  return params.get('style') === 'cream' || Boolean(legacyLayout(params))
+    || ['card-demo', 'card-materials', 'edge-demo', 'background-demo', 'particle-demo', 'link-effect', 'gallery-loading']
+      .some(demo => params.has(demo))
+}
+
 function PortfolioRoute() {
   const [url, setUrl] = useState(initialUrl)
   const pendingClose = useRef<{ animations: Animation[] } | null>(null)
   const caseId = url.searchParams.get('case')
   const project = showcaseProjects.find(project => project.id === caseId)
   const accountingPresentation = caseId === 'accounting' && url.searchParams.get('view') === 'presentation'
+  const homeParams = new URLSearchParams()
+  const layout = legacyLayout(url.searchParams)
+  if (cream) homeParams.set('style', 'cream')
+  if (layout) homeParams.set('layout', layout)
+  const homeHref = homeParams.size
+    ? `?${homeParams}${layout ? '#projects' : ''}`
+    : `./${project ? '#' + project.id : ''}`
   const cancelClose = useCallback(() => {
     pendingClose.current?.animations.forEach(animation => animation.cancel())
     pendingClose.current = null
@@ -61,7 +80,7 @@ function PortfolioRoute() {
       pendingClose.current = closing
       try {
         // Keep the case fully visible until the gallery is ready to replace it.
-        await loadApp()
+        if (usesLegacyGallery(destination.searchParams)) await loadApp()
         if (pendingClose.current !== closing) return
         const originY = window.innerHeight / 2 - content.getBoundingClientRect().top
         const transformOrigin = `center ${originY}px`
@@ -86,11 +105,13 @@ function PortfolioRoute() {
     startTransition(() => setUrl(destination))
   }
 
-  if (accountingPresentation) return <AccountingPresentation prototypeUrl={project?.prototypeUrl} onClose={closeCase} />
-  if (project) return <ProjectPage key={project.id} project={project} cream={cream} onClose={closeCase} />
+  if (accountingPresentation) return <AccountingPresentation prototypeUrl={project?.prototypeUrl} homeHref={homeHref} onClose={closeCase} />
+  if (project) return <ProjectPage key={project.id} project={project} homeHref={homeHref} onClose={closeCase} />
   if (url.searchParams.has('construction-demo')) return <ConstructionDemo />
   if (url.searchParams.has('link-demo')) return <LinkHoverDemo cream={cream} />
-  return <App cream={cream} returningFromCase={initialUrl.searchParams.has('case')} />
+  const returningFromCase = initialUrl.searchParams.has('case')
+  if (usesLegacyGallery(url.searchParams)) return <App cream={cream} returningFromCase={returningFromCase} />
+  return <FocusGallery returningFromCase={returningFromCase} />
 }
 
 createRoot(document.getElementById('root')!).render(<StrictMode>

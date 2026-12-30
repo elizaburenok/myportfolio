@@ -250,7 +250,7 @@ function slideVisual(id: string) {
   }
 }
 
-export function AccountingPresentation({ prototypeUrl, onClose }: { prototypeUrl?: string; onClose: MouseEventHandler<HTMLAnchorElement> }) {
+export function AccountingPresentation({ prototypeUrl, homeHref, onClose }: { prototypeUrl?: string; homeHref: string; onClose: MouseEventHandler<HTMLAnchorElement> }) {
   const [page, setPage] = useState(() => Math.max(0, chapterFromUrl()))
   const [visiblePoints, setVisiblePoints] = useState(0)
   const heading = useRef<HTMLHeadingElement>(null)
@@ -350,7 +350,7 @@ export function AccountingPresentation({ prototypeUrl, onClose }: { prototypeUrl
   }, [id])
   return <>
     <PortfolioLogo className="portfolio-logo-fixed" />
-    <CaseCloseLink className="case-presentation-close" href={document.documentElement.dataset.portfolioStyle === 'cream' ? '?style=cream' : './'} onClick={onClose} />
+    <CaseCloseLink className="case-presentation-close" href={homeHref} onClick={onClose} />
     {prototypeUrl && <a className="case-prototype-button case-presentation-prototype" data-case-fade href={prototypeUrl} target="_blank" rel="noopener noreferrer">View full prototype ↗</a>}
     <main id="case-content" className="ac-deck" data-case-fade>
     <article key={id} className={`ac-slide ac-${id}${visual ? ' ac-media-first' : ''}`} aria-labelledby="ac-title" onClick={isGallery || hasNextPoint ? advance : undefined}>
