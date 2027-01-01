@@ -308,6 +308,15 @@ a.focus-company:hover { text-decoration: underline; text-underline-offset: .2em;
   border-radius: inherit;
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 24%);
 }
+.focus-status {
+  position: absolute;
+  inset: 5% 0 auto;
+  color: #1b203a;
+  font: 500 clamp(12px, 5cqw, 22px)/1 'Caveat', cursive;
+  letter-spacing: normal;
+  text-align: center;
+  pointer-events: none;
+}
 .focus-card:has(> a:focus-visible) { --preview-active: 1; }
 @media (hover: hover) {
   .focus-card:has(> a:hover) { --preview-active: 1; }

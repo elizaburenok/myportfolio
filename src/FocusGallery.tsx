@@ -7,7 +7,7 @@ import './focus-gallery.css'
 const studies = [
   { id: 'accounting', headline: 'Working with an accountant', credit: 'Tochka Bank, 2026' },
   { id: 'risks', headline: 'Spotting risks early', credit: 'Tochka Bank, 2026' },
-  { id: 'interface-1', headline: 'Saving for tax day', credit: 'Tochka Bank · In progress' },
+  { id: 'interface-1', headline: 'Saving for tax day', credit: 'Tochka Bank' },
   { id: 'hypothesis-testing', headline: 'Testing a prototype', credit: 'Side project, 2026' },
 ].map(study => ({ ...study, project: showcaseProjects.find(project => project.id === study.id)! }))
 
@@ -214,6 +214,7 @@ export function FocusGallery({ returningFromCase = false }: { returningFromCase?
           const index = indexOf(position + slot)
           const { project, id } = studies[index]
           const focused = slot === 0
+          const inProgress = project.status === 'in-progress'
           const usePortrait = id === 'accounting' || id === 'hypothesis-testing'
           const still = usePortrait ? project.mobileCardImage ?? project.image : project.image
           const cover = id === 'risks' && !reduced ? project.animatedPreview : still
@@ -223,7 +224,10 @@ export function FocusGallery({ returningFromCase = false }: { returningFromCase?
               <img src={cover} alt="" draggable="false" />
             </span>
             {focused
-              ? <a ref={center} href={'?case=' + id} aria-label={'Open case study: ' + title} />
+              ? <a ref={center} href={'?case=' + id} aria-label={'Open case study: ' + title}
+                  aria-describedby={inProgress ? 'focus-project-status' : undefined}>
+                  {inProgress && <span id="focus-project-status" className="focus-status">In progress</span>}
+                </a>
               : <button tabIndex={-1} aria-label={'Show ' + title} onClick={() => move(slot)} />}
           </div>
         })}
