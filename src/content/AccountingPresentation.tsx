@@ -1,6 +1,5 @@
 import { flushSync } from 'react-dom'
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEventHandler } from 'react'
-import { PortfolioLogo } from '../design-system/PortfolioLogo'
 import { CaseCloseLink } from '../design-system/CaseCloseLink'
 import flowMap from '../assets/cases/accounting/user-flow-map.png'
 import taxFlow from '../assets/cases/accounting/tax-flow-retina.webp'
@@ -349,7 +348,6 @@ export function AccountingPresentation({ prototypeUrl, homeHref, onClose }: { pr
     heading.current?.focus({ preventScroll: true })
   }, [id])
   return <>
-    <PortfolioLogo className="portfolio-logo-fixed" />
     <CaseCloseLink className="case-presentation-close" href={homeHref} onClick={onClose} />
     {prototypeUrl && <a className="case-prototype-button case-presentation-prototype" data-case-fade href={prototypeUrl} target="_blank" rel="noopener noreferrer">View full prototype ↗</a>}
     <main id="case-content" className="ac-deck" data-case-fade>

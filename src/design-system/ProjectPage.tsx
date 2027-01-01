@@ -3,7 +3,6 @@ import type { Project } from '../content/showcase'
 import { useReducedMotion } from './useReducedMotion'
 import { CaseImageSwitcher } from './CaseImageSwitcher'
 import { useBackdropContrast } from './useBackdropContrast'
-import { PortfolioLogo } from './PortfolioLogo'
 import { CaseCloseLink } from './CaseCloseLink'
 
 export function ProjectPage({ project, homeHref, onClose }: { project: Project; homeHref: string; onClose: MouseEventHandler<HTMLAnchorElement> }) {
@@ -81,7 +80,6 @@ export function ProjectPage({ project, homeHref, onClose }: { project: Project; 
     <article>
       <header className="case-page-header">
         <div className="case-page-title-row">
-          <PortfolioLogo />
           <h1 data-case-fade>{project.title}</h1>
           <CaseCloseLink href={homeHref} onClick={onClose} />
         </div>

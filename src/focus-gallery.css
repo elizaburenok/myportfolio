@@ -3,11 +3,9 @@ html:has(.focus-demo):not(:has(.focus-bio[open])) { overscroll-behavior-x: none;
 
 .focus-demo {
   --serif: 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Times New Roman', serif;
-  --accent: #c1ee91;
-  --slide: 680ms cubic-bezier(.38, .08, .22, 1);
-  position: relative;
+  position: fixed;
+  inset: 0;
   isolation: isolate;
-  height: 100svh;
   min-height: 320px;
   overflow: hidden;
   overscroll-behavior-x: none;
@@ -15,9 +13,6 @@ html:has(.focus-demo):not(:has(.focus-bio[open])) { overscroll-behavior-x: none;
   background: #121317;
   letter-spacing: -.025em;
 }
-.focus-demo[data-active="accounting"] { --accent: #edd4fa; }
-.focus-demo[data-active="interface-1"] { --accent: #ffc0e4; }
-.focus-demo[data-active="hypothesis-testing"] { --accent: #c6e5fa; }
 .focus-gallery button, .focus-gallery a {
   display: block;
   padding: 0;
@@ -30,7 +25,7 @@ html:has(.focus-demo):not(:has(.focus-bio[open])) { overscroll-behavior-x: none;
 }
 .focus-demo :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 
-.focus-scene, .focus-scene-layer, .focus-scene::after {
+.focus-scene, .focus-scene-layer, .focus-scene::before, .focus-scene::after {
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -72,11 +67,10 @@ html:has(.focus-demo):not(:has(.focus-bio[open])) { overscroll-behavior-x: none;
 }
 .focus-scene::before {
   content: '';
-  position: absolute;
   z-index: 1;
-  inset: 0;
-  opacity: .14;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h170v170H0z'/%3E%3C/svg%3E");
+  background-image: url('./assets/textures/dither.png');
+  mix-blend-mode: overlay;
+  opacity: .035;
 }
 
 .focus-header .social-links {
@@ -98,10 +92,13 @@ html:has(.focus-demo):not(:has(.focus-bio[open])) { overscroll-behavior-x: none;
   box-shadow: none;
 }
 .focus-about {
-  padding: 0;
+  min-height: 27px;
+  padding: 0 0 2px;
   border: 0;
   color: inherit;
   background: transparent;
+  font: 500 1.5em/1 'Caveat', cursive;
+  letter-spacing: normal;
   cursor: pointer;
   transition: opacity .2s ease;
 }
@@ -229,99 +226,91 @@ a.focus-company:hover { text-decoration: underline; text-underline-offset: .2em;
   -webkit-user-select: none;
 }
 .focus-track {
+  --turn-time: 740ms;
+  --recede: cubic-bezier(.48, 0, .1, 1);
+  --approach: var(--recede);
+  --out: var(--recede);
+  --in: var(--recede);
   position: relative;
-  width: min(83vw, 147svh, 1700px);
+  width: min(57vw, 54svh, calc(100svh - 214px), 620px);
   margin: auto;
-  aspect-ratio: 4.38;
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+/* The incoming card moves inward before it passes the outgoing card at 33%.
+   The outgoing card turns first, then travels the rest of the way to the side. */
+@supports (transition-timing-function: linear(0, 1)) {
+  .focus-track {
+    --recede: linear(0, .055 14%, .2 20%, .38 25%, .565 30%, .64 33%,
+      .75 39%, .835 46%, .91 55%, .97 72%, 1);
+    --approach: linear(0, .02 14%, .06 20%, .13 25%, .26 30%, .36 33%,
+      .52 39%, .65 45%, .79 54%, .90 66%, .98 86%, 1);
+    --out: linear(0, .007 14%, .04 20%, .13 25%, .31 30%, .43 33%,
+      .57 39%, .71 46%, .83 55%, .95 72%, 1);
+    --in: linear(0, .015 14%, .075 20%, .18 25%, .36 30%, .53 33%,
+      .73 39%, .845 45%, .925 54%, .98 66%, 1);
+  }
 }
 .focus-card {
   position: absolute;
-  width: 29%;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  transition: left var(--slide), width var(--slide), opacity .32s;
-}
-.focus-card[data-slot="0"] { --cover-opacity: 1; width: 40.6%; }
-.focus-card[data-slot="-1"] { left: 14.5%; }
-.focus-card[data-slot="1"] { left: 85.5%; }
-.focus-card[inert] { opacity: 0; left: -15%; }
-.focus-card[data-slot="2"] { left: 115%; }
-.focus-card > * { width: 100%; text-align: left; }
-.focus-frame {
-  position: relative;
-  display: block;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-radius: clamp(11px, 1.1vw, 21px);
+  inset: 0;
+  border-radius: 6.4%;
   background: #161616;
-  opacity: var(--cover-opacity, .76);
-  transition: opacity .4s;
+  box-shadow: 0 2cqw 8cqw rgb(0 0 0 / 24%);
+  /* Each face has its own perspective so the cards cross without intersecting. */
+  translate: var(--x);
+  transform: perspective(510cqw) rotateY(var(--turn)) scale(var(--size));
+  --rotation: var(--recede);
+  --travel: var(--out);
+  transition: transform var(--turn-time) var(--rotation), z-index var(--turn-time) var(--rotation),
+    translate var(--turn-time) var(--travel);
+  z-index: 100;
+  --size: .76;
 }
-.focus-frame::after {
-  content: '';
+.focus-card[data-slot="0"] {
+  --x: 0%;
+  --turn: 0deg;
+  --size: 1;
+  --rotation: var(--approach);
+  --travel: var(--in);
+  z-index: 200;
+}
+.focus-card[data-slot="-1"] { --x: -31%; --turn: 36deg; }
+.focus-card[data-slot="1"] { --x: 31%; --turn: -36deg; }
+.focus-card[inert] { --size: .66; z-index: 0; }
+.focus-card[data-slot="-2"] { --x: -10%; --turn: 46deg; }
+.focus-card[data-slot="2"] { --x: 10%; --turn: -46deg; }
+.focus-frame {
   position: absolute;
   inset: 0;
-  border: 1px solid rgb(255 255 255 / 24%);
+  overflow: hidden;
   border-radius: inherit;
-  pointer-events: none;
 }
 .focus-frame img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
+  transform: scale(calc(1 + .035 * var(--preview-active, 0)));
   transition: transform .6s ease;
 }
-.focus-card[data-project="hypothesis-testing"] .focus-frame img { object-position: center 15%; }
-.focus-index, .focus-label {
-  display: flex;
-  align-items: center;
+.focus-card[data-project="risks"] .focus-frame {
+  background-color: #141414;
+}
+.focus-card[data-project="risks"] .focus-frame img {
+  translate: 0 2.5%;
+  transform-origin: center bottom;
+}
+.focus-card > :is(a, button) {
   position: absolute;
-  left: 0;
-  opacity: .8;
-  white-space: nowrap;
-  transition: opacity .3s;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 24%);
 }
-.focus-index {
-  bottom: calc(100% + 7px);
-  font: 12px/1.2 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
-  letter-spacing: -.02em;
-}
-.focus-label {
-  top: 100%;
-  padding-top: 8px;
-  display: grid;
-  justify-items: start;
-  font-size: clamp(14px, 1.09vw, 19px);
-}
-.focus-title, .focus-action {
-  grid-area: 1 / 1;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  transition: opacity .2s ease, translate .3s cubic-bezier(.22, .72, .18, 1);
-}
-.focus-card > :focus-visible { --show-action: 1; }
+.focus-card:has(> a:focus-visible) { --preview-active: 1; }
 @media (hover: hover) {
-  .focus-card > :hover { --show-action: 1; }
-}
-.focus-title {
-  opacity: calc(1 - var(--show-action, 0));
-  translate: 0 calc(-6px * var(--show-action, 0));
-}
-.focus-action {
-  opacity: var(--show-action, 0);
-  translate: 0 calc(6px * (1 - var(--show-action, 0)));
-}
-.focus-card[data-slot="0"] :is(.focus-index, .focus-label) { opacity: 1; }
-.focus-card[data-slot="0"] .focus-index::before {
-  content: '';
-  margin-right: 8px;
-  width: 7px;
-  height: 7px;
-  background: var(--accent);
-  border-radius: 50%;
+  .focus-card:has(> a:hover) { --preview-active: 1; }
 }
 .focus-description { position: absolute; bottom: max(5.9svh, env(safe-area-inset-bottom)); width: 100%; text-align: center; }
 .focus-description h1 {
@@ -342,19 +331,8 @@ a.focus-company:hover { text-decoration: underline; text-underline-offset: .2em;
 }
 @keyframes focus-enter { from { opacity: 0; translate: 0 8px; } }
 
-@media (hover: hover) {
-  .focus-card > :hover .focus-frame { opacity: 1; }
-  .focus-card > :hover img { transform: scale(1.035); }
-  .focus-card > :hover :is(.focus-index, .focus-label) { opacity: 1; }
-}
-@media (max-width: 760px), (max-height: 530px) {
-  .focus-card:not([data-slot="0"]) .focus-prefix { display: none; }
-  .focus-title > span::first-letter { text-transform: uppercase; }
-}
 @media (max-width: 520px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
   .focus-gallery { top: 46%; }
-  .focus-track { width: 186vw; left: 50%; transform: translateX(-50%); }
-  .focus-card:not([data-slot="0"]) :is(.focus-index, .focus-label) { opacity: 0; }
   .focus-description { padding: 0 14px; bottom: max(7svh, env(safe-area-inset-bottom)); }
   .focus-description h1 { font-size: clamp(28px, min(8.6vw, 5svh), 32px); text-wrap: balance; }
   .focus-description p { font-size: clamp(17px, 4.3vw, 20px); }
@@ -362,19 +340,16 @@ a.focus-company:hover { text-decoration: underline; text-underline-offset: .2em;
 @media (max-height: 480px) {
   .focus-header .social-links { top: max(12px, env(safe-area-inset-top)); }
 }
-@media (max-height: 400px) and (orientation: portrait) {
-  .focus-track { width: min(186vw, 112svh); }
+@media (max-height: 520px) and (orientation: portrait) {
   .focus-description { bottom: max(3svh, env(safe-area-inset-bottom)); }
   .focus-description h1 { font-size: 24px; }
 }
-@media (max-height: 530px) and (orientation: landscape) {
-  .focus-gallery { top: max(50%, 170px); }
+@media (max-height: 640px) and (orientation: landscape) {
   .focus-description { bottom: max(3svh, env(safe-area-inset-bottom)); }
   .focus-description h1 { font-size: 28px; }
   .focus-description p { font-size: 16px; }
-  .focus-track { width: min(80vw, 120svh); }
-  .focus-label { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .focus-demo * { transition: none !important; animation: none !important; }
+  .focus-frame img { transform: none; }
 }
