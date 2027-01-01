@@ -293,15 +293,16 @@ a.focus-company:hover { text-decoration: underline; text-underline-offset: .2em;
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  transform: scale(calc(var(--cover-scale, 1) + .035 * var(--preview-active, 0)));
+  transform: scale(calc(var(--cover-scale, 1) + var(--cover-hover-scale, .035) * var(--preview-active, 0)));
   transition: transform .6s ease, filter .3s ease;
 }
 .focus-card[data-project="risks"] .focus-frame {
   background-color: #141414;
 }
 .focus-card[data-project="risks"] .focus-frame img {
-  translate: 0 2.5%;
-  transform-origin: center bottom;
+  --cover-scale: 1.022;
+  --cover-hover-scale: .01;
+  translate: 0 1.75%;
 }
 .focus-card > :is(a, button) {
   position: absolute;
