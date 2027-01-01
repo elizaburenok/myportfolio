@@ -7,12 +7,11 @@ import './focus-gallery.css'
 const studies = [
   { id: 'accounting', headline: 'Working with an accountant', credit: 'Tochka Bank, 2026' },
   { id: 'risks', headline: 'Spotting risks early', credit: 'Tochka Bank, 2026' },
-  { id: 'interface-1', headline: 'Saving for tax day', credit: 'Tochka Bank · In progress' },
+  { id: 'interface-1', headline: 'Saving for tax day', credit: 'Tochka Bank' },
   { id: 'hypothesis-testing', headline: 'Testing a prototype', credit: 'Side project, 2026' },
 ].map(study => ({ ...study, project: showcaseProjects.find(project => project.id === study.id)! }))
 
 const indexOf = (position: number) => (position % studies.length + studies.length) % studies.length
-const number = (value: number) => String(value).padStart(2, '0')
 
 function shouldPlayIntro() {
   const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
@@ -215,24 +214,21 @@ export function FocusGallery({ returningFromCase = false }: { returningFromCase?
           const index = indexOf(position + slot)
           const { project, id } = studies[index]
           const focused = slot === 0
-          const cover = id === 'risks' ? (reduced ? project.image : project.animatedPreview) : project.cardImage ?? project.image
+          const inProgress = project.status === 'in-progress'
+          const usePortrait = id === 'accounting' || id === 'hypothesis-testing'
+          const still = usePortrait ? project.mobileCardImage ?? project.image : project.image
+          const cover = id === 'risks' && !reduced ? project.animatedPreview : still
           const title = id === 'hypothesis-testing' ? 'Hypothesis testing' : project.title
-          const contents = <>
-            <span className="focus-index">{number(index + 1)}{focused && ' / ' + number(studies.length)}</span>
-            <span className="focus-frame"><img src={cover} alt="" draggable="false" /></span>
-            <span className="focus-label">
-              <span className="focus-title">
-                {id === 'accounting' ? <span><span className="focus-prefix">Personal </span>online accounting</span> : title}
-              </span>
-              <span className="focus-action">
-                {focused ? 'View case study' : 'Open'}
-              </span>
-            </span>
-          </>
           return <div key={position + slot} className="focus-card" data-project={id} data-slot={slot} inert={Math.abs(slot) > 1}>
+            <span className="focus-frame">
+              <img src={cover} alt="" draggable="false" />
+            </span>
             {focused
-              ? <a ref={center} href={'?case=' + id} aria-label={'Open case study: ' + title}>{contents}</a>
-              : <button tabIndex={-1} aria-label={'Show ' + title} onClick={() => move(slot)}>{contents}</button>}
+              ? <a ref={center} href={'?case=' + id} aria-label={'Open case study: ' + title}
+                  aria-describedby={inProgress ? 'focus-project-status' : undefined}>
+                  {inProgress && <span id="focus-project-status" className="focus-status">In progress</span>}
+                </a>
+              : <button tabIndex={-1} aria-label={'Show ' + title} onClick={() => move(slot)} />}
           </div>
         })}
       </div>

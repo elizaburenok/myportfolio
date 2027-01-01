@@ -579,16 +579,15 @@ html[data-portfolio-style='cream'] .case-page-header { background: rgb(248 246 2
 .case-page-title-row {
   display: grid;
   --title-gap: 16px;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: var(--portfolio-logo-size) minmax(0, 1fr) var(--portfolio-logo-size);
   align-items: center;
   column-gap: var(--title-gap);
 }
 .case-page-title-row h1 { grid-column: 2; text-align: center; }
-.case-page-title-row > :is(.portfolio-logo, .case-close) { align-self: start; }
-.case-page-title-row .case-close { grid-column: 3; }
+.case-page-title-row .case-close { grid-column: 3; align-self: start; }
 .case-page-header h1 {
   margin: 0;
-  font: 400 18px/1.15 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  font: 500 18px/1.15 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
 }
 .case-page-header a { color: inherit; }
 .case-page-image { position: relative; margin: 0; }

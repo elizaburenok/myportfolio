@@ -7,7 +7,6 @@ import { showcaseProjects } from './content/showcase'
 import { inject } from '@vercel/analytics'
 import { initializeAnalytics } from './analytics/initializeAnalytics'
 import { AnalyticsNotice } from './analytics/AnalyticsNotice'
-import { PortfolioLogo } from './design-system/PortfolioLogo'
 import './design-system/tokens.css'
 import './page.css'
 import './cream.css'
@@ -116,5 +115,5 @@ function PortfolioRoute() {
 
 createRoot(document.getElementById('root')!).render(<StrictMode>
   {analyticsMessage && <AnalyticsNotice message={analyticsMessage} />}
-  <Suspense fallback={<PortfolioLogo className="portfolio-logo-fixed" />}><PortfolioRoute /></Suspense>
+  <Suspense fallback={null}><PortfolioRoute /></Suspense>
 </StrictMode>)
