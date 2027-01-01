@@ -36,6 +36,7 @@ function Header({ reduced, returningFromCase }: { reduced: boolean; returningFro
     return intro ? <span className="focus-company">{label}</span>
       : <a className="focus-company" href={href} target="_blank" rel="noopener noreferrer">{label}</a>
   }
+  const currentRole = <><span>Senior product designer at</span>{' '}{company(categories[0])}</>
 
   return <header className="focus-header">
     <nav className="social-links" aria-label="Portfolio">
@@ -55,12 +56,10 @@ function Header({ reduced, returningFromCase }: { reduced: boolean; returningFro
       }}>
       <div className="focus-bio-copy">
         <h2 id="bio-heading">Hi, I’m Eliza Burenok</h2>
-        {intro ? <p>Senior product designer at {company(categories[0])}</p>
+        {intro ? <p className="focus-current-role">{currentRole}</p>
           : <dl className="focus-experience">
             <div>
-              <dt className="focus-current-role">
-                <span>Senior product designer at</span>{' '}{company(categories[0])}
-              </dt>
+              <dt className="focus-current-role">{currentRole}</dt>
               <dd>I design online accounting tools that help business owners manage tax payments and marketplace income. I also lead AI training for designers and coordinate a team of six designers who build tools and workflows for the wider team.</dd>
             </div>
             <div>
