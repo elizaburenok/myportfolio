@@ -334,7 +334,7 @@ a.focus-company:hover { text-decoration: underline; text-underline-offset: .2em;
 .focus-description { position: absolute; bottom: max(5.9svh, env(safe-area-inset-bottom)); width: 100%; text-align: center; }
 .focus-description h1 {
   margin: 0;
-  font: 400 32px/1.07 var(--serif);
+  font: 400 28px/1.07 var(--serif);
   letter-spacing: -.045em;
 }
 .focus-description p {
@@ -354,19 +354,18 @@ a.focus-company:hover { text-decoration: underline; text-underline-offset: .2em;
   .focus-gallery { top: 46%; }
   .focus-track { --card-width: 74vw; }
   .focus-description { padding: 0 14px; bottom: max(7svh, env(safe-area-inset-bottom)); }
-  .focus-description h1 { font-size: clamp(28px, min(8.6vw, 5svh), 32px); text-wrap: balance; }
-  .focus-description p { font-size: clamp(17px, 4.3vw, 20px); }
+  .focus-description h1 { font-size: clamp(22px, min(6vw, 4.6svh), 26px); text-wrap: balance; }
+  .focus-description p { font-size: clamp(16px, 4.1vw, 18px); }
 }
 @media (max-height: 480px) {
   .focus-header .social-links { top: max(12px, env(safe-area-inset-top)); }
 }
 @media (max-height: 520px) and (orientation: portrait) {
   .focus-description { bottom: max(3svh, env(safe-area-inset-bottom)); }
-  .focus-description h1 { font-size: 24px; }
 }
 @media (max-height: 640px) and (orientation: landscape) {
   .focus-description { bottom: max(3svh, env(safe-area-inset-bottom)); }
-  .focus-description h1 { font-size: 28px; }
+  .focus-description h1 { font-size: 26px; }
   .focus-description p { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
