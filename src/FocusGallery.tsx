@@ -41,7 +41,6 @@ function Header({ reduced, returningFromCase }: { reduced: boolean; returningFro
     <nav className="social-links" aria-label="Portfolio">
       <button className="focus-about" aria-haspopup="dialog" aria-controls="biography"
         onClick={() => dialog.current?.showModal()}>About me</button>
-      <a className="cv-link" href={`${import.meta.env.BASE_URL}eliza-burenok-cv.pdf`} target="_blank" rel="noopener noreferrer">CV</a>
       <a href="https://www.linkedin.com/in/eliza-burenok/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="https://t.me/elizaburenok" target="_blank" rel="noopener noreferrer">Telegram</a>
       <a className="email-button" href="mailto:burenok.eliza@gmail.com">Email me</a>
@@ -59,7 +58,9 @@ function Header({ reduced, returningFromCase }: { reduced: boolean; returningFro
         {intro ? <p>Senior product designer at {company(categories[0])}</p>
           : <dl className="focus-experience">
             <div>
-              <dt>Senior product designer at {company(categories[0])}</dt>
+              <dt className="focus-current-role">
+                <span>Senior product designer at</span>{' '}{company(categories[0])}
+              </dt>
               <dd>I design online accounting tools that help business owners manage tax payments and marketplace income. I also lead AI training for designers and coordinate a team of six designers who build tools and workflows for the wider team.</dd>
             </div>
             <div>
@@ -73,9 +74,12 @@ function Header({ reduced, returningFromCase }: { reduced: boolean; returningFro
           </dl>}
       </div>
       {intro ? <button className="focus-skip" aria-label="Skip introduction" />
-        : <button type="button" className="case-back case-close focus-close" aria-label="Close" onClick={() => dialog.current?.close()}>
-          <CaseCloseIcon />
-        </button>}
+        : <>
+          <a className="focus-bio-cv" href={`${import.meta.env.BASE_URL}eliza-burenok-cv.pdf`} target="_blank" rel="noopener noreferrer">CV</a>
+          <button type="button" className="case-back case-close focus-close" aria-label="Close" onClick={() => dialog.current?.close()}>
+            <CaseCloseIcon />
+          </button>
+        </>}
     </dialog>
   </header>
 }

@@ -133,10 +133,13 @@ html:has(.focus-demo):not(:has(.focus-bio[open])) { overscroll-behavior-x: none;
 .focus-bio-copy { max-width: min(100%, 64rem); }
 .focus-bio[data-intro="false"][open] {
   padding: 40px;
-  place-content: start;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 1fr auto;
+  row-gap: 24px;
   place-items: start;
   text-align: start;
 }
+.focus-bio[data-intro="false"] .focus-bio-copy { grid-column: 1 / -1; }
 .focus-bio[data-intro="false"] h2 { margin-bottom: 24px; }
 .focus-bio-copy h2 {
   margin: 0 0 8px;
@@ -153,6 +156,13 @@ html:has(.focus-demo):not(:has(.focus-bio[open])) { overscroll-behavior-x: none;
   color: #e5e5e8;
 }
 .focus-bio[data-intro="true"] p { color: #c9c9ce; }
+.focus-bio-cv {
+  align-self: end;
+  color: inherit;
+  font-size: clamp(20px, 2.8vw, 28px);
+  text-decoration: none;
+}
+.focus-bio-cv:hover { opacity: .7; }
 .focus-experience {
   display: grid;
   gap: clamp(24px, 3vw, 44px);
@@ -162,6 +172,12 @@ html:has(.focus-demo):not(:has(.focus-bio[open])) { overscroll-behavior-x: none;
 .focus-experience dt {
   font-size: clamp(16px, 1.65vw, 27px);
   line-height: 1.5;
+}
+.focus-current-role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 6px;
 }
 .focus-experience dd {
   margin: 8px 0 0;
@@ -190,8 +206,8 @@ a.focus-company:hover { text-decoration: underline; text-underline-offset: .2em;
 @media (max-width: 420px) {
   .focus-close {
     position: static;
-    justify-self: end;
-    margin-top: 24px;
+    grid-column: 2;
+    grid-row: 2;
   }
 }
 .focus-skip {
@@ -203,7 +219,7 @@ a.focus-company:hover { text-decoration: underline; text-underline-offset: .2em;
 }
 .focus-bio[data-intro="true"][open] { animation: intro-fade .55s 1.8s ease-in-out forwards; }
 .focus-bio[data-intro="true"][open] .focus-bio-copy { animation: intro-fade .35s 1.55s ease-in forwards; }
-.focus-bio[open] :is(.focus-bio-copy > h2, .focus-bio-copy > p, .focus-experience > div) {
+.focus-bio[open] :is(.focus-bio-copy > h2, .focus-bio-copy > p, .focus-bio-cv, .focus-experience > div) {
   animation: bio-appear .75s cubic-bezier(.22, .72, .18, 1) backwards;
 }
 .focus-bio[data-intro="true"][open] .focus-bio-copy h2 { animation-duration: .6s; }
