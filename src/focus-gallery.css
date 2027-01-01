@@ -57,9 +57,9 @@ html:has(.focus-demo):not(:has(.focus-bio[open])) { overscroll-behavior-x: none;
 }
 .scene-hypothesis-testing {
   background:
-    radial-gradient(ellipse 55% 65% at 26% 22%, #87bfce, transparent 80%),
-    radial-gradient(ellipse 50% 80% at 85% 70%, #e4a599, transparent 85%),
-    linear-gradient(150deg, #283649, #605971 60%, #784960);
+    radial-gradient(ellipse 66% 64% at 25% 16%, #85d9ff, transparent 90%),
+    radial-gradient(ellipse 70% 76% at 88% 55%, #4f76d9, transparent 95%),
+    linear-gradient(153deg, #274983, #253470 58%, #131c49);
 }
 .focus-scene::after {
   content: '';
@@ -226,13 +226,14 @@ a.focus-company:hover { text-decoration: underline; text-underline-offset: .2em;
   -webkit-user-select: none;
 }
 .focus-track {
+  --card-width: 57vw;
   --turn-time: 740ms;
   --recede: cubic-bezier(.48, 0, .1, 1);
   --approach: var(--recede);
   --out: var(--recede);
   --in: var(--recede);
   position: relative;
-  width: min(57vw, 54svh, calc(100svh - 214px), 620px);
+  width: min(var(--card-width), 54svh, calc(100svh - 214px), 620px);
   margin: auto;
   aspect-ratio: 1;
   container-type: inline-size;
@@ -292,8 +293,8 @@ a.focus-company:hover { text-decoration: underline; text-underline-offset: .2em;
   height: 100%;
   object-fit: cover;
   object-position: center top;
-  transform: scale(calc(1 + .035 * var(--preview-active, 0)));
-  transition: transform .6s ease;
+  transform: scale(calc(var(--cover-scale, 1) + .035 * var(--preview-active, 0)));
+  transition: transform .6s ease, filter .3s ease;
 }
 .focus-card[data-project="risks"] .focus-frame {
   background-color: #141414;
@@ -308,12 +309,20 @@ a.focus-company:hover { text-decoration: underline; text-underline-offset: .2em;
   border-radius: inherit;
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 24%);
 }
+.focus-card:has(.focus-status) .focus-frame img {
+  /* Extend the blurred image past the frame so its edges stay filled. */
+  --cover-scale: 1.08;
+  filter: blur(clamp(1.5px, 1cqw, 5px)) brightness(.6);
+}
 .focus-status {
   position: absolute;
-  inset: 5% 0 auto;
-  color: #1b203a;
-  font: 500 clamp(12px, 5cqw, 22px)/1 'Caveat', cursive;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font: 500 clamp(16px, 6cqw, 30px)/1 'Caveat', cursive;
   letter-spacing: normal;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 48%);
   text-align: center;
   pointer-events: none;
 }
@@ -342,6 +351,7 @@ a.focus-company:hover { text-decoration: underline; text-underline-offset: .2em;
 
 @media (max-width: 520px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
   .focus-gallery { top: 46%; }
+  .focus-track { --card-width: 74vw; }
   .focus-description { padding: 0 14px; bottom: max(7svh, env(safe-area-inset-bottom)); }
   .focus-description h1 { font-size: clamp(28px, min(8.6vw, 5svh), 32px); text-wrap: balance; }
   .focus-description p { font-size: clamp(17px, 4.3vw, 20px); }
@@ -360,5 +370,5 @@ a.focus-company:hover { text-decoration: underline; text-underline-offset: .2em;
 }
 @media (prefers-reduced-motion: reduce) {
   .focus-demo * { transition: none !important; animation: none !important; }
-  .focus-frame img { transform: none; }
+  .focus-frame img { transform: scale(var(--cover-scale, 1)); }
 }
