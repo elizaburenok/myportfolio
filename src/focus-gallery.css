@@ -35,14 +35,17 @@ html:has(.focus-demo):not(:has(.focus-bio[open])) { overscroll-behavior-x: none;
 .focus-scene-layer { opacity: 0; transition: opacity 750ms ease; }
 .focus-scene-layer[data-visible="true"] { opacity: 1; }
 .scene-risks { background: #142516; }
-.scene-risks > div {
+.scene-risks > div,
+.scene-hypothesis-testing > :is(video, img) {
   position: absolute;
   inset: -16px;
+  filter: blur(7px);
+  mix-blend-mode: screen;
+}
+.scene-risks > div {
   /* The sphere is centered 28% down the original dashboard preview. */
   background-position: 50% calc(28% + 28svh);
   background-size: max(465vw, 560svh) auto;
-  filter: blur(7px);
-  mix-blend-mode: screen;
 }
 .scene-accounting {
   background:
@@ -56,11 +59,12 @@ html:has(.focus-demo):not(:has(.focus-bio[open])) { overscroll-behavior-x: none;
     radial-gradient(ellipse 56% 80% at 81% 12%, #629afc, transparent 85%),
     linear-gradient(70deg, #6885da, #b076c5 46%, #42378a);
 }
-.scene-hypothesis-testing {
-  background:
-    radial-gradient(ellipse 66% 64% at 25% 16%, #85d9ff, transparent 90%),
-    radial-gradient(ellipse 70% 76% at 88% 55%, #4f76d9, transparent 95%),
-    linear-gradient(153deg, #274983, #253470 58%, #131c49);
+.scene-hypothesis-testing { background: #131c49; }
+.scene-hypothesis-testing > :is(video, img) {
+  width: calc(100% + 32px);
+  height: calc(100% + 32px);
+  max-width: none;
+  object-fit: cover;
 }
 .focus-scene::after {
   content: '';

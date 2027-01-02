@@ -2,6 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 
 import { categories, showcaseProjects } from './content/showcase'
 import { CaseCloseIcon } from './design-system/CaseCloseLink'
 import { useReducedMotion } from './design-system/useReducedMotion'
+import hypothesisAnimation from './assets/cases/hypothesis/gallery-background.mp4'
+import hypothesisPoster from './assets/cases/hypothesis/gallery-background.webp'
 import './focus-gallery.css'
 
 const studies = [
@@ -12,6 +14,21 @@ const studies = [
 ].map(study => ({ ...study, project: showcaseProjects.find(project => project.id === study.id)! }))
 
 const indexOf = (position: number) => (position % studies.length + studies.length) % studies.length
+
+function HypothesisBackground({ active, reduced }: { active: boolean; reduced: boolean }) {
+  const video = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    const player = video.current
+    if (!player || !active) return
+    player.playbackRate = 0.7
+    // Autoplay restrictions can leave the poster visible.
+    void player.play().catch(() => {})
+    return () => player.pause()
+  }, [active, reduced])
+
+  return reduced ? <img src={hypothesisPoster} alt="" /> :
+    <video ref={video} src={hypothesisAnimation} poster={hypothesisPoster} muted playsInline loop preload="none" />
+}
 
 function shouldPlayIntro() {
   const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
@@ -193,6 +210,7 @@ export function FocusGallery({ returningFromCase = false }: { returningFromCase?
     <div className="focus-scene" aria-hidden="true">
       {studies.map(({ id, project }) => <div key={id} className={'focus-scene-layer scene-' + id} data-visible={id === active.id}>
         {id === 'risks' && <div style={{ backgroundImage: `url("${reduced ? project.image : project.animatedPreview}")` }} />}
+        {id === 'hypothesis-testing' && <HypothesisBackground active={id === active.id} reduced={reduced} />}
       </div>)}
     </div>
     <Header reduced={reduced} returningFromCase={returningFromCase} />
